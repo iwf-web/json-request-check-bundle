@@ -31,6 +31,7 @@ return (new Config())
         ->ignoreVCSIgnored(true),
     )
     ->setRiskyAllowed(true)
+    ->setUnsupportedPhpVersionAllowed(true)
     ->setRules([
         '@IWFWeb/standard' => true,
         '@IWFWeb/standard:risky' => true,
