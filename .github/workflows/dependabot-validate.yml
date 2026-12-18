@@ -1,0 +1,19 @@
+name: Dependabot Validate Config
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - '.github/dependabot.yml'
+      - '.github/workflows/dependabot-validate.yml'
+  pull_request:
+    paths:
+      - '.github/dependabot.yml'
+      - '.github/workflows/dependabot-validate.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    uses: iwf-web/.github/.github/workflows/dependabot-validate.yml@main
