@@ -25,7 +25,7 @@ final class JsonController
         return new JsonResponse(['ok' => true]);
     }
 
-    #[Route('/default', methods: ['POST', 'PUT'])]
+    #[Route('/default', methods: ['POST', 'PUT', 'PATCH'])]
     public function default(): JsonResponse
     {
         return new JsonResponse(['ok' => true]);

@@ -54,5 +54,6 @@ final class MaxContentLengthTest extends KernelTestCase
     public function testRequestThatIsNotPostIsNotChecked(): void
     {
         self::assertSame(200, self::statusCode('/default', self::jsonOfSize(20000), method: 'PUT'));
+        self::assertSame(200, self::statusCode('/default', self::jsonOfSize(20000), method: 'PATCH'));
     }
 }
