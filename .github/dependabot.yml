@@ -1,0 +1,60 @@
+# https://docs.github.com/code-security/reference/supply-chain-security/dependabot-options-reference
+# Note: unique combination of 'package-ecosystem', 'directory', and 'target-branch'
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    labels:
+      - "dependabot :robot:"
+    commit-message:
+      prefix: ci
+      include: scope
+    schedule:
+      interval: weekly
+      day: monday
+      time: '09:30'
+      timezone: Europe/Zurich
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: devcontainers
+    directory: /
+    target-branch: develop
+    labels:
+      - "dependabot :robot:"
+    commit-message:
+      prefix: build
+      include: scope
+    schedule:
+      interval: weekly
+      day: monday
+      time: '09:30'
+      timezone: Europe/Zurich
+    groups:
+      devcontainers:
+        patterns:
+          - "*"
+
+  - package-ecosystem: composer
+    directory: /
+    target-branch: develop
+    labels:
+      - "dependabot :robot:"
+    commit-message:
+      prefix: fix
+      prefix-development: build
+      include: scope
+    schedule:
+      interval: weekly
+      day: monday
+      time: '09:30'
+      timezone: Europe/Zurich
+    groups:
+      composer-non-breaking:
+        update-types:
+          - minor
+          - patch
