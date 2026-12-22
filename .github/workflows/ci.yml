@@ -13,8 +13,8 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-# The "Tests" ruleset of the repository lists every job by name: a new version in a matrix has to be added there too,
-# otherwise a pull request can be merged while that job fails.
+# A pull request can only be merged when these jobs pass. They are listed by name in rulesets/repos.json of
+# iwf-web/.github: change that list together with the jobs or the versions here.
 jobs:
   # Runs only on the oldest supported PHP: there PHPStan also reports functions that need a newer one.
   style:
