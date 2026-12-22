@@ -1,30 +1,50 @@
 {
-  "name": "iwf-web/json-request-check-bundle",
-  "description": "Symfony bundle to protect against HashDos attacks by limiting JSON request size",
-  "type": "symfony-bundle",
-  "license": "MIT",
-  "authors": [
-    {
-      "name": "Nick Steinwand",
-      "email": "n.steinwand@iwf.ch"
+    "name": "iwf-web/json-request-check-bundle",
+    "description": "Symfony bundle to protect against HashDos attacks by limiting JSON request size",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Nick Steinwand",
+            "email": "n.steinwand@iwf.ch"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "symfony/framework-bundle": "^6.0 || ^7.0",
+        "symfony/dependency-injection": "^6.0 || ^7.0",
+        "symfony/http-kernel": "^6.0 || ^7.0",
+        "symfony/config": "^6.0 || ^7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "IWF\\JsonRequestCheckBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "IWF\\JsonRequestCheckBundle\\Tests\\": "tests/"
+        }
+    },
+    "minimum-stability": "stable",
+    "scripts": {
+        "tools:install": "@composer install --working-dir=tools",
+        "tools:update": "@composer update --working-dir=tools",
+        "php-cs-fixer:check": "tools/vendor/bin/php-cs-fixer check --diff",
+        "php-cs-fixer:fix": "tools/vendor/bin/php-cs-fixer fix",
+        "lint": [
+            "@php-cs-fixer:check"
+        ],
+        "fix": [
+            "@php-cs-fixer:fix"
+        ]
+    },
+    "scripts-descriptions": {
+        "tools:install": "Install composer-managed dev tools (php-cs-fixer) into tools/vendor",
+        "tools:update": "Update composer-managed dev tools in tools/vendor",
+        "php-cs-fixer:check": "Run php-cs-fixer in dry-run mode and show a diff of style violations",
+        "php-cs-fixer:fix": "Run php-cs-fixer and apply style fixes in place",
+        "lint": "Run all read-only checks (php-cs-fixer:check)",
+        "fix": "Run all auto-fixers (php-cs-fixer:fix)"
     }
-  ],
-  "require": {
-    "php": ">=8.2",
-    "symfony/framework-bundle": "^6.0|^7.0",
-    "symfony/dependency-injection": "^6.0|^7.0",
-    "symfony/http-kernel": "^6.0|^7.0",
-    "symfony/config": "^6.0|^7.0"
-  },
-  "autoload": {
-    "psr-4": {
-      "IWF\\JsonRequestCheckBundle\\": "src/"
-    }
-  },
-  "autoload-dev": {
-    "psr-4": {
-      "IWF\\JsonRequestCheckBundle\\Tests\\": "tests/"
-    }
-  },
-  "minimum-stability": "stable"
 }
