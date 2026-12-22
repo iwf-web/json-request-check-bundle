@@ -4,7 +4,7 @@ Guidance for AI coding agents in this repo.
 
 ## Stack
 
-Symfony bundle (`symfony-bundle` package type). PHP 8.2+, Symfony 6 or 7. No test suite present (`tests/` autoload mapped, no files yet).
+Symfony bundle (`symfony-bundle` package type). PHP 8.2+, Symfony 6 or 7. No test suite present.
 
 ## Commands
 
