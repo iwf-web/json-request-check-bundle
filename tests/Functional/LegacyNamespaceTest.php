@@ -69,13 +69,15 @@ final class LegacyNamespaceTest extends KernelTestCase
             $caught = $e;
         }
 
-        self::assertInstanceOf(PayloadTooLargeException::class, $caught);
-        self::assertTrue(is_subclass_of(ContentLengthMismatchException::class, 'IWF\JsonRequestCheckBundle\Exception\JsonRequestValidationException'));
+        // PHPStan loads the aliases itself, so it already knows what these assertions check at runtime.
+        self::assertInstanceOf(PayloadTooLargeException::class, $caught); // @phpstan-ignore staticMethod.alreadyNarrowedType
+        self::assertTrue(is_subclass_of(ContentLengthMismatchException::class, 'IWF\JsonRequestCheckBundle\Exception\JsonRequestValidationException')); // @phpstan-ignore function.alreadyNarrowedType, staticMethod.alreadyNarrowedType
     }
 
     public function testOldCheckerInterfaceStillMatchesTheCheckers(): void
     {
-        self::assertTrue(is_subclass_of(MaxContentLengthChecker::class, 'IWF\JsonRequestCheckBundle\Check\JsonRequestCheckerInterface'));
+        // PHPStan loads the aliases itself, so it already knows what this assertion checks at runtime.
+        self::assertTrue(is_subclass_of(MaxContentLengthChecker::class, 'IWF\JsonRequestCheckBundle\Check\JsonRequestCheckerInterface')); // @phpstan-ignore function.alreadyNarrowedType, staticMethod.alreadyNarrowedType
     }
 
     /**

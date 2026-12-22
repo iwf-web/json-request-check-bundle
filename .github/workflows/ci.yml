@@ -60,3 +60,6 @@ jobs:
 
       - name: Run PHPStan
         run: tools/vendor/bin/phpstan analyse --no-progress
+
+      - name: Run tests
+        run: composer test
