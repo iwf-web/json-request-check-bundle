@@ -52,6 +52,7 @@ readonly class MaxContentLengthChecker implements JsonRequestCheckerInterface
 
     public function supports(Request $request): bool
     {
+        // TODO: Check PUT and PATCH as well in v2.0
         if ($request->getMethod() !== Request::METHOD_POST) {
             return false;
         }
@@ -71,6 +72,7 @@ readonly class MaxContentLengthChecker implements JsonRequestCheckerInterface
             return $this->contentLooksLikeJson($request->getContent());
         }
 
+        // TODO: Check every body that looks like JSON in v2.0, except forms and multipart uploads
         return $format === 'json' || str_contains($contentType, 'json');
     }
 

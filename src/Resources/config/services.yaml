@@ -13,7 +13,8 @@ services:
       $jsonRequestCheckClassMap: [] # This will be populated by JsonRequestCheckPass
       $defaultMaxContentLength: '%iwf_json_request_check.default_max_content_length%'
 
-  # The service IDs from before 1.2, until 2.0
+  # The service IDs from before 1.2
+  # TODO: Remove in v2.0
   IWF\JsonRequestCheckBundle\Check\Checks\MaxContentLengthChecker:
     alias: IWFWeb\JsonRequestCheckBundle\Check\Checks\MaxContentLengthChecker
     deprecated:

@@ -124,7 +124,7 @@ final class MaxContentLengthValuePass implements CompilerPassInterface
         foreach ($publicNonStaticMethods as $reflMethod) {
             $attributes = [
                 ...$reflMethod->getAttributes(JsonRequestCheck::class),
-                ...$reflMethod->getAttributes(LegacyJsonRequestCheck::class),
+                ...$reflMethod->getAttributes(LegacyJsonRequestCheck::class), // TODO: Remove in v2.0
             ];
 
             if (empty($attributes)) {

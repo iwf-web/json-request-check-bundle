@@ -26,7 +26,8 @@ namespace IWFWeb\JsonRequestCheckBundle\Exception;
 final class ContentLengthMismatchException extends JsonRequestValidationException
 {
     /**
-     * Until 2.0 this also accepts the arguments of 1.1: message, previous, headers, code.
+     * Also accepts the arguments of 1.1: message, previous, headers, code.
+     * TODO: Remove in v2.0.
      *
      * @param null|string                           $message      Custom error message (if null, the default message is used)
      * @param null|array<string, mixed>|\Throwable  $errorContext Context describing the violation

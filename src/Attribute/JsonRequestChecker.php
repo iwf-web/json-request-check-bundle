@@ -12,6 +12,7 @@
 
 namespace IWFWeb\JsonRequestCheckBundle\Attribute;
 
+// TODO: Nothing reads this attribute, make the priority work or remove it in v2.0
 #[\Attribute(\Attribute::TARGET_CLASS)]
 readonly class JsonRequestChecker
 {

@@ -46,7 +46,7 @@ Controllers declare overrides via `#[JsonRequestCheck(maxJsonContentSize: 1024)]
 ### Adding a new checker
 
 1. Implement `Check/JsonRequestCheckerInterface` (`supports(Request)`, `check(Request): JsonRequestCheckResult`).
-2. Register service and tag with `iwf.jsonRequestChecker` (or annotate the class with `#[JsonRequestChecker(priority: …)]` — class-level attribute in `src/Attribute/JsonRequestChecker.php`).
+2. Register service and tag with `iwf.jsonRequestChecker` (autoconfiguration does it for every class that implements the interface). `#[JsonRequestChecker(priority: …)]` has no effect, nothing reads it.
 3. Optionally set custom exception class on the result for tailored HTTP status.
 
 ### Old `IWF` namespace
@@ -59,6 +59,10 @@ Controllers declare overrides via `#[JsonRequestCheck(maxJsonContentSize: 1024)]
 - `ContentLengthMismatchException` also accepts the constructor arguments of 1.1.
 - `legacy/deprecated-names.php`: never executed, only marks the up-front aliases `@deprecated` for IDEs. Not analysed by PHPStan, which refuses the stubs extending `final` classes.
 - Tests: `tests/Functional/LegacyNamespaceTest.php`, with the controller in `tests/Fixtures/LegacyController/`.
+
+## Planned for 2.0
+
+Marked in the code where the work is: `git grep 'v2.0'`.
 
 ## Release
 

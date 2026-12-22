@@ -23,6 +23,7 @@ $legacyNames = [
     'Provider\MaxContentLengthValueProvider',
 ];
 
+// TODO: Remove the legacy folder in v2.0, with its entries in composer.json, phpstan.dist.neon and .gitattributes
 // The deprecated IWF\JsonRequestCheckBundle names, loaded through Composer's "files" so they also work with an
 // authoritative class map. catch, instanceof and type declarations compare these names without loading a class, so
 // they have to exist up front, with no moment to trigger a deprecation; deprecated-names.php marks them for IDEs.
