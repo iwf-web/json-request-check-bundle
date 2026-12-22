@@ -12,6 +12,7 @@
 
 namespace IWFWeb\JsonRequestCheckBundle\Tests\Unit;
 
+use IWFWeb\JsonRequestCheckBundle\JsonRequestCheckBundle;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpKernel\Bundle\BundleInterface;
 
@@ -34,5 +35,10 @@ final class BundleClassNameTest extends TestCase
         $class = $namespace.basename(str_replace('\\', '/', $namespace));
 
         self::assertTrue(is_subclass_of($class, BundleInterface::class), \sprintf('"%s" is not a bundle.', $class));
+    }
+
+    public function testBundleKeepsItsNameOf11(): void
+    {
+        self::assertSame('IWFJsonRequestCheckBundle', (new JsonRequestCheckBundle())->getName());
     }
 }

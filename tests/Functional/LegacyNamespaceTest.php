@@ -14,6 +14,7 @@ namespace IWFWeb\JsonRequestCheckBundle\Tests\Functional;
 
 use IWF\JsonRequestCheckBundle\Attribute\JsonRequestCheck as LegacyJsonRequestCheck;
 use IWFWeb\JsonRequestCheckBundle\Check\Checks\MaxContentLengthChecker;
+use IWFWeb\JsonRequestCheckBundle\DependencyInjection\Configuration;
 use IWFWeb\JsonRequestCheckBundle\Exception\ContentLengthMismatchException;
 use IWFWeb\JsonRequestCheckBundle\Exception\PayloadTooLargeException;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -87,6 +88,15 @@ final class LegacyNamespaceTest extends KernelTestCase
 
         self::assertInstanceOf(Response::class, $response);
         self::assertSame($expected, json_decode((string) $response->getContent(), true));
+    }
+
+    public function testOldDependencyInjectionClassesStillExist(): void
+    {
+        $deprecations = self::deprecationsDuring(static function (): void {
+            self::assertTrue(is_a('IWF\JsonRequestCheckBundle\DependencyInjection\Configuration', Configuration::class, true)); // @phpstan-ignore function.alreadyNarrowedType
+        });
+
+        self::assertCount(1, $deprecations);
     }
 
     /**

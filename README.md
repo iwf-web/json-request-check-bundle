@@ -109,17 +109,14 @@ When a request exceeds the allowed size, an HTTP 413 response is automatically r
 
 ### Migrating from the `IWF` Namespace
 
-Since 1.2 the bundle lives in the `IWFWeb\JsonRequestCheckBundle` namespace. The old `IWF\JsonRequestCheckBundle` names still work until 2.0, but they are deprecated. To migrate:
+Since 1.2 the bundle lives in the `IWFWeb\JsonRequestCheckBundle` namespace. The old `IWF\JsonRequestCheckBundle` names keep working until 2.0, so updating needs no change in your app, with one exception: a compiler pass that calls `getDefinition()` with an old service ID has to use the new ID or `findDefinition()`.
+
+The old names are deprecated, so before 2.0:
 
 - In `config/bundles.php`, replace `IWF\JsonRequestCheckBundle\IWFJsonRequestCheckBundle` with `IWFWeb\JsonRequestCheckBundle\JsonRequestCheckBundle`.
 - Everywhere else, replace `IWF\JsonRequestCheckBundle` with `IWFWeb\JsonRequestCheckBundle`.
 
 The old bundle class, the old attributes and the old service IDs trigger a deprecation when they are used, which Symfony's profiler and logs show. The other old class names trigger none, because `catch`, `instanceof` and type declarations never load a class, so search your code for `IWF\JsonRequestCheckBundle`.
-
-Two things need a change right away:
-
-- If your app decorates or replaces one of the bundle's services, or changes it in a compiler pass, use the new service ID. Under the old one, your change no longer has any effect or the container does not build.
-- The classes in the old `DependencyInjection` namespace have no old name any more.
 
 IDEs that index `vendor/`, such as PhpStorm, mark the old names as deprecated.
 

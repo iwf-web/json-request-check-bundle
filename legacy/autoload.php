@@ -38,7 +38,8 @@ foreach ($legacyNames as $name) {
 
 unset($legacyNames, $legacyName, $name);
 
-// The bundle class and the attributes are always loaded where they are used, so they come with a deprecation.
+// The bundle class, the attributes and the DependencyInjection classes are always loaded where they are used, so they
+// come with a deprecation.
 spl_autoload_register(static function (string $class): void {
     $prefix = 'IWF\JsonRequestCheckBundle\\';
 
@@ -50,5 +51,21 @@ spl_autoload_register(static function (string $class): void {
 
     if (is_file($file)) {
         require $file;
+
+        return;
+    }
+
+    $currentClass = 'IWFWeb\JsonRequestCheckBundle\\'.substr($class, strlen($prefix));
+
+    if (str_starts_with($class, $prefix.'DependencyInjection\\') && class_exists($currentClass)) {
+        trigger_deprecation(
+            'iwf-web/json-request-check-bundle',
+            '1.2',
+            'The "%s" class is deprecated, use "%s" instead.',
+            $class,
+            $currentClass,
+        );
+
+        class_alias($currentClass, $class);
     }
 });

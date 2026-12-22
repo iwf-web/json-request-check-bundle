@@ -24,9 +24,11 @@ declare(strict_types=1);
 namespace IWFWeb\JsonRequestCheckBundle;
 
 use IWFWeb\JsonRequestCheckBundle\DependencyInjection\Compiler\JsonRequestCheckersPass;
+use IWFWeb\JsonRequestCheckBundle\DependencyInjection\Compiler\LegacyServiceIdsPass;
 use IWFWeb\JsonRequestCheckBundle\DependencyInjection\Compiler\MaxContentLengthValuePass;
 use IWFWeb\JsonRequestCheckBundle\DependencyInjection\IWFJsonRequestCheckExtension;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
+use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
@@ -36,9 +38,19 @@ use Symfony\Component\HttpKernel\Bundle\Bundle;
  */
 class JsonRequestCheckBundle extends Bundle
 {
+    public function __construct()
+    {
+        // The name from before 1.2, for "@IWFJsonRequestCheckBundle/..." and Kernel::getBundle()
+        // TODO: Remove in v2.0
+        $this->name = 'IWFJsonRequestCheckBundle';
+    }
+
     public function build(ContainerBuilder $container): void
     {
         parent::build($container);
+
+        // Before Symfony resolves classes, autoconfiguration and decoration
+        $container->addCompilerPass(new LegacyServiceIdsPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, 1000);
 
         $this->addCompilerPasses($container, [
             new MaxContentLengthValuePass(),
