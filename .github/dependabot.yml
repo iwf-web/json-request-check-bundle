@@ -53,7 +53,14 @@ updates:
       day: monday
       time: '09:30'
       timezone: Europe/Zurich
+    # A library has to keep the older versions; Dependabot takes a "symfony-bundle" for an app and would drop them.
+    versioning-strategy: widen
     groups:
+      symfony:
+        patterns:
+          - "symfony/*"
+        update-types:
+          - major
       composer-non-breaking:
         update-types:
           - minor
