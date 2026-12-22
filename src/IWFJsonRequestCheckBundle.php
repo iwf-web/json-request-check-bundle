@@ -11,6 +11,16 @@
 
 declare(strict_types=1);
 
+/**
+ * JSON Request Check Bundle
+ *
+ * @package   JsonRequestCheckBundle
+ * @author    IWF Web Solutions <web-solutions@iwf.ch>
+ * @copyright Copyright (c) 2024-2026 IWF Web Solutions <web-solutions@iwf.ch>
+ * @license   https://github.com/iwf-web/json-request-check-bundle/blob/main/LICENSE.txt MIT License
+ * @link      https://github.com/iwf-web/json-request-check-bundle
+ */
+
 namespace IWF\JsonRequestCheckBundle;
 
 use IWF\JsonRequestCheckBundle\DependencyInjection\Compiler\JsonRequestCheckersPass;
@@ -32,9 +42,7 @@ class IWFJsonRequestCheckBundle extends Bundle
     }
 
     /**
-     * @param ContainerBuilder $container
      * @param array<CompilerPassInterface> $compilerPasses
-     * @return void
      */
     public function addCompilerPasses(ContainerBuilder $container, array $compilerPasses): void
     {

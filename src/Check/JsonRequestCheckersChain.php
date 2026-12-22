@@ -1,5 +1,15 @@
 <?php
 
+/**
+ * JSON Request Check Bundle
+ *
+ * @package   JsonRequestCheckBundle
+ * @author    IWF Web Solutions <web-solutions@iwf.ch>
+ * @copyright Copyright (c) 2024-2026 IWF Web Solutions <web-solutions@iwf.ch>
+ * @license   https://github.com/iwf-web/json-request-check-bundle/blob/main/LICENSE.txt MIT License
+ * @link      https://github.com/iwf-web/json-request-check-bundle
+ */
+
 namespace IWF\JsonRequestCheckBundle\Check;
 
 use IWF\JsonRequestCheckBundle\Exception\JsonRequestValidationException;
@@ -14,20 +24,14 @@ class JsonRequestCheckersChain
      */
     private $checkers; // TODO currently php 7 syntax
 
-    /**
-     * @param JsonRequestCheckerInterface[] $checkers
-     */
     public function __construct()
     {
         // TODO currently php 7 syntax
         $this->checkers = [];
     }
 
-
     /**
-     * @param KernelEvent $event
      * @throws HttpExceptionInterface
-     * @return void
      */
     public function checkEvent(KernelEvent $event): void
     {
@@ -53,7 +57,8 @@ class JsonRequestCheckersChain
 
     /**
      * Handle invalid requests
-     * (╯°□°)╯︵ ┻━┻
+     * (╯°□°)╯︵ ┻━┻.
+     *
      * @throws HttpExceptionInterface
      */
     private function handleInvalidRequest(KernelEvent $event, Request $request, JsonRequestCheckResult $result): void
@@ -66,8 +71,7 @@ class JsonRequestCheckersChain
 
         throw new $exceptionClass(
             $result->getErrorMessage(),
-            $result->getErrorContext()
+            $result->getErrorContext(),
         );
     }
-
 }
