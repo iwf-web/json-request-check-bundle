@@ -38,7 +38,7 @@ class ApiController extends AbstractController
     #[JsonRequestCheck(maxJsonContentSize: 5120)] // Limited to 5KB
     public function __invoke(Request $request): JsonResponse
     {
-        // The request has already been validated for size by the JsonRequestCheck attribute
+        // A request sent as JSON has been checked for its size here, one with another content type has not
         $jsonData = json_decode($request->getContent(), true);
 
         return $this->json([

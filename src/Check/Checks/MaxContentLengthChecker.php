@@ -66,14 +66,15 @@ readonly class MaxContentLengthChecker implements JsonRequestCheckerInterface
 
         $format = $request->getContentTypeFormat();
         // Some supported Symfony versions, such as 6.4, only recognise media types written in lowercase.
-        $contentType = strtolower($request->headers->get('Content-Type', ''));
+        // Without the parameters: the random boundary of an upload can contain "json".
+        $mediaType = strtolower(trim(explode(';', $request->headers->get('Content-Type', ''), 2)[0]));
 
-        if ($format === 'txt' || str_starts_with($contentType, 'text/plain')) {
+        if ($format === 'txt' || $mediaType === 'text/plain') {
             return $this->contentLooksLikeJson($request->getContent());
         }
 
         // TODO: Check every body that looks like JSON in v2.0, except forms and multipart uploads
-        return $format === 'json' || str_contains($contentType, 'json');
+        return $format === 'json' || str_contains($mediaType, 'json');
     }
 
     /**

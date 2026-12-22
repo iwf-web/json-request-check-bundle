@@ -94,6 +94,8 @@ class ApiController extends AbstractController
 }
 ```
 
+The controller has to be an autoconfigured service, which is the default in a Symfony app, otherwise the attribute has no effect.
+
 #### How It Works
 
 1. When a JSON request is sent to your controller, the `JsonRequestCheckSubscriber` checks the size of the request.
@@ -113,7 +115,7 @@ When a request exceeds the allowed size, an HTTP 413 response is automatically r
 
 Since 1.2 the bundle lives in the `IWFWeb\JsonRequestCheckBundle` namespace. The old `IWF\JsonRequestCheckBundle` names keep working until 2.0, so updating needs no change in your app, with two exceptions:
 
-- A compiler pass that calls `getDefinition()` with an old service ID has to use the new ID or `findDefinition()`.
+- A compiler pass that calls `getDefinition()`, `hasDefinition()` or `removeDefinition()` with an old service ID has to use the new ID. The last two do not report an error.
 - Code that compares class names as text, such as `$e::class === PayloadTooLargeException::class`, no longer matches the old name. Use `instanceof` or `is_a()`.
 
 The old names are deprecated, so before 2.0:

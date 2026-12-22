@@ -39,7 +39,10 @@ use Symfony\Component\DependencyInjection\Exception\ServiceNotFoundException;
  */
 final class MaxContentLengthValuePass implements CompilerPassInterface
 {
-    private const CONTROLLER_TAG = 'controller.service_arguments';
+    /** Set by the bundle on every autoconfigured service that uses the attribute */
+    public const CONTROLLER_TAG = 'iwf.json_request_check.controller';
+
+    private const SYMFONY_CONTROLLER_TAG = 'controller.service_arguments';
 
     /**
      * Processes the compiler pass to collect all JsonRequestCheck attribute values
@@ -74,16 +77,21 @@ final class MaxContentLengthValuePass implements CompilerPassInterface
     /**
      * Collects all JsonRequestCheck attribute settings from registered controllers.
      *
-     * @return array<string, int> Map of controller class::method and service ID::method to maximum content length value
+     * @return array<string, int> Map of class::method, service ID::method and alias::method to maximum content length value
      *
      * @throws \ReflectionException|ServiceNotFoundException If a service cannot be found
      */
     private function collectJsonRequestCheckAttributes(ContainerBuilder $container): array
     {
         $jsonRequestCheckClassMap = [];
-        $controllerIds = array_keys($container->findTaggedServiceIds(self::CONTROLLER_TAG));
+        $aliases = $this->getAliasesByServiceId($container);
+        $controllerIds = array_unique([
+            ...array_keys($container->findTaggedServiceIds(self::SYMFONY_CONTROLLER_TAG)),
+            ...array_keys($container->findTaggedServiceIds(self::CONTROLLER_TAG)),
+        ]);
 
         foreach ($controllerIds as $controllerId) {
+            $controllerId = (string) $controllerId; // PHP turns numeric IDs into integers
             $className = $container->getDefinition($controllerId)->getClass();
 
             if ($className === null) {
@@ -96,13 +104,36 @@ final class MaxContentLengthValuePass implements CompilerPassInterface
                 continue;
             }
 
-            // A route can name its controller by class or by service ID.
-            foreach (array_unique([$className, $controllerId]) as $controllerName) {
+            // A route can name its controller by class, by service ID or by an alias of it.
+            foreach (array_unique([$className, $controllerId, ...$aliases[$controllerId] ?? []]) as $controllerName) {
                 $this->processClassMethods($reflClass, $controllerName, $jsonRequestCheckClassMap);
             }
         }
 
         return $jsonRequestCheckClassMap;
+    }
+
+    /**
+     * @return array<list<string>>
+     */
+    private function getAliasesByServiceId(ContainerBuilder $container): array
+    {
+        $aliases = [];
+
+        foreach (array_keys($container->getAliases()) as $alias) {
+            $serviceId = $alias = (string) $alias;
+            $visited = [];
+
+            // Symfony reports aliases that point at each other later
+            while ($container->hasAlias($serviceId) && !isset($visited[$serviceId])) {
+                $visited[$serviceId] = true;
+                $serviceId = (string) $container->getAlias($serviceId);
+            }
+
+            $aliases[$serviceId][] = $alias;
+        }
+
+        return $aliases;
     }
 
     /**

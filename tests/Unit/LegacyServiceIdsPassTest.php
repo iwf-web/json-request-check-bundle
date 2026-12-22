@@ -16,9 +16,12 @@ use IWFWeb\JsonRequestCheckBundle\Check\Checks\MaxContentLengthChecker;
 use IWFWeb\JsonRequestCheckBundle\DependencyInjection\IWFJsonRequestCheckExtension;
 use IWFWeb\JsonRequestCheckBundle\IWFWebJsonRequestCheckBundle;
 use IWFWeb\JsonRequestCheckBundle\Provider\MaxContentLengthValueProvider;
+use IWFWeb\JsonRequestCheckBundle\Tests\Fixtures\Controller\JsonController;
 use IWFWeb\JsonRequestCheckBundle\Tests\Fixtures\LegacyIdDecorator;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
+use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Reference;
 
@@ -92,6 +95,24 @@ final class LegacyServiceIdsPassTest extends TestCase
         self::assertSame(77, $this->getLimit($container));
     }
 
+    public function testServiceReplacedInACompilerPassKeepsTheRouteLimits(): void
+    {
+        $container = $this->compile(static function (ContainerBuilder $container): void {
+            $container->register(JsonController::class)->addTag('controller.service_arguments');
+            $container->addCompilerPass(new class implements CompilerPassInterface {
+                public function process(ContainerBuilder $container): void
+                {
+                    $container->register('IWF\JsonRequestCheckBundle\Provider\MaxContentLengthValueProvider', MaxContentLengthValueProvider::class)
+                        ->setArguments(['$defaultMaxContentLength' => 77])
+                    ;
+                }
+            }, PassConfig::TYPE_BEFORE_OPTIMIZATION, 10);
+        });
+
+        self::assertSame(77, $this->getLimit($container));
+        self::assertSame(100, $this->getLimit($container, JsonController::class.'::limited'));
+    }
+
     public function testPublicServiceUnderItsOldIdStaysPublic(): void
     {
         $container = $this->compile(static function (ContainerBuilder $container): void {
@@ -111,6 +132,10 @@ final class LegacyServiceIdsPassTest extends TestCase
         self::assertSame($container->get('404'), $container->get('405'));
     }
 
+    /**
+     * In its own process, because a class that another test has loaded does not report its deprecation again.
+     */
+    #[RunInSeparateProcess]
     public function testNothingIsReportedWhenTheOldIdsAreNotUsed(): void
     {
         self::assertSame(10240, $this->getLimit($this->compile(static function (): void {}, 0)));
@@ -149,12 +174,12 @@ final class LegacyServiceIdsPassTest extends TestCase
         return $container;
     }
 
-    private function getLimit(ContainerBuilder $container): int
+    private function getLimit(ContainerBuilder $container, string $controller = 'App\Controller::action'): int
     {
         $reader = $container->get('test.reader');
         self::assertInstanceOf(\ArrayObject::class, $reader);
         self::assertInstanceOf(MaxContentLengthValueProvider::class, $reader[0]);
 
-        return $reader[0]->getMaxContentLengthValue('App\Controller::action');
+        return $reader[0]->getMaxContentLengthValue($controller);
     }
 }

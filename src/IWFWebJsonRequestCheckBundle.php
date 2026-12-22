@@ -49,9 +49,10 @@ class IWFWebJsonRequestCheckBundle extends Bundle
             }
         }
 
-        // After Symfony has read attributes such as #[AsDecorator], and again after the passes of the app
-        $container->addCompilerPass(new LegacyServiceIdsPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, 50);
-        $container->addCompilerPass(new LegacyServiceIdsPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, -1000);
+        // After Symfony has read attributes such as #[AsDecorator], right before the passes below, and after those of the app
+        foreach ([50, 0, -1000] as $priority) {
+            $container->addCompilerPass(new LegacyServiceIdsPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, $priority);
+        }
 
         $this->addCompilerPasses($container, [
             new MaxContentLengthValuePass(),

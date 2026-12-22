@@ -23,8 +23,12 @@ declare(strict_types=1);
 
 namespace IWFWeb\JsonRequestCheckBundle\DependencyInjection;
 
+use IWF\JsonRequestCheckBundle\Attribute\JsonRequestCheck as LegacyJsonRequestCheck;
+use IWFWeb\JsonRequestCheckBundle\Attribute\JsonRequestCheck;
 use IWFWeb\JsonRequestCheckBundle\Check\JsonRequestCheckerInterface;
+use IWFWeb\JsonRequestCheckBundle\DependencyInjection\Compiler\MaxContentLengthValuePass;
 use Symfony\Component\Config\FileLocator;
+use Symfony\Component\DependencyInjection\ChildDefinition;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
@@ -47,5 +51,16 @@ class IWFJsonRequestCheckExtension extends Extension
             ->registerForAutoconfiguration(JsonRequestCheckerInterface::class)
             ->addTag('iwf.jsonRequestChecker')
         ;
+
+        // Symfony does not tag every controller, for example one without AbstractController or #[AsController].
+        // TODO: Remove LegacyJsonRequestCheck in v2.0
+        foreach ([JsonRequestCheck::class, LegacyJsonRequestCheck::class] as $attributeClass) {
+            $container->registerAttributeForAutoconfiguration(
+                $attributeClass,
+                static function (ChildDefinition $definition, JsonRequestCheck|LegacyJsonRequestCheck $attribute, \Reflector $method): void {
+                    $definition->addTag(MaxContentLengthValuePass::CONTROLLER_TAG);
+                },
+            );
+        }
     }
 }

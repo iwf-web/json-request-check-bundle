@@ -65,6 +65,15 @@ final class RequestTypesTest extends KernelTestCase
         self::assertSame(200, self::statusCode('/limited', $body, contentType: 'multipart/form-data; boundary=boundary'));
     }
 
+    /**
+     * PHP leaves the raw body of an upload empty, so checking it would always end in a mismatch.
+     */
+    public function testBoundaryThatContainsJsonDoesNotMakeAnUploadJson(): void
+    {
+        self::assertSame(200, self::statusCode('/limited', '', contentType: 'multipart/form-data; boundary=----WebKitFormBoundaryabcdjSoNefgh1234', server: ['CONTENT_LENGTH' => '500']));
+        self::assertSame(200, self::statusCode('/limited', str_repeat('a', 500), contentType: 'multipart/related; type="application/json"; boundary=b'));
+    }
+
     public function testConfiguredDefaultLimitAppliesToRoutesWithoutAttribute(): void
     {
         self::assertSame(200, self::statusCode('/default', self::jsonOfSize(2000), defaultMaxContentLength: 2000));
