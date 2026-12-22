@@ -25,11 +25,16 @@ namespace IWFWeb\JsonRequestCheckBundle;
 
 use IWFWeb\JsonRequestCheckBundle\DependencyInjection\Compiler\JsonRequestCheckersPass;
 use IWFWeb\JsonRequestCheckBundle\DependencyInjection\Compiler\MaxContentLengthValuePass;
+use IWFWeb\JsonRequestCheckBundle\DependencyInjection\IWFJsonRequestCheckExtension;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 
-class IWFJsonRequestCheckBundle extends Bundle
+/**
+ * Symfony Flex derives this name from the namespace; under another name it does not enable the bundle on install.
+ */
+class JsonRequestCheckBundle extends Bundle
 {
     public function build(ContainerBuilder $container): void
     {
@@ -39,6 +44,11 @@ class IWFJsonRequestCheckBundle extends Bundle
             new MaxContentLengthValuePass(),
             new JsonRequestCheckersPass(),
         ]);
+    }
+
+    public function getContainerExtension(): ExtensionInterface
+    {
+        return new IWFJsonRequestCheckExtension();
     }
 
     /**

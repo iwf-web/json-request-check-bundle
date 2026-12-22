@@ -11,11 +11,16 @@
  */
 
 $legacyNames = [
+    'Check\Checks\MaxContentLengthChecker',
     'Check\JsonRequestCheckerInterface',
+    'Check\JsonRequestCheckersChain',
     'Check\JsonRequestCheckResult',
+    'EventSubscriber\JsonRequestCheckSubscriber',
+    'EventSubscriber\JsonRequestValidationExceptionSubscriber',
     'Exception\ContentLengthMismatchException',
     'Exception\JsonRequestValidationException',
     'Exception\PayloadTooLargeException',
+    'Provider\MaxContentLengthValueProvider',
 ];
 
 // The deprecated IWF\JsonRequestCheckBundle names, loaded through Composer's "files" so they also work with an

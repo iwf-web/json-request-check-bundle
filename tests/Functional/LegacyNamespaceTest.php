@@ -12,10 +12,12 @@
 
 namespace IWFWeb\JsonRequestCheckBundle\Tests\Functional;
 
+use IWF\JsonRequestCheckBundle\Attribute\JsonRequestCheck as LegacyJsonRequestCheck;
 use IWFWeb\JsonRequestCheckBundle\Check\Checks\MaxContentLengthChecker;
 use IWFWeb\JsonRequestCheckBundle\Exception\ContentLengthMismatchException;
 use IWFWeb\JsonRequestCheckBundle\Exception\PayloadTooLargeException;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * The names from before the move to the IWFWeb namespace keep working, each with a deprecation.
@@ -38,7 +40,7 @@ final class LegacyNamespaceTest extends KernelTestCase
         });
 
         self::assertContains(
-            'Since iwf-web/json-request-check-bundle 1.2: The "IWF\JsonRequestCheckBundle\IWFJsonRequestCheckBundle" class is deprecated, use "IWFWeb\JsonRequestCheckBundle\IWFJsonRequestCheckBundle" instead.',
+            'Since iwf-web/json-request-check-bundle 1.2: The "IWF\JsonRequestCheckBundle\IWFJsonRequestCheckBundle" class is deprecated, use "IWFWeb\JsonRequestCheckBundle\JsonRequestCheckBundle" instead.',
             $deprecations,
         );
     }
@@ -54,6 +56,31 @@ final class LegacyNamespaceTest extends KernelTestCase
             'Since iwf-web/json-request-check-bundle 1.2: The "IWF\JsonRequestCheckBundle\Attribute\JsonRequestCheck" attribute is deprecated, use "IWFWeb\JsonRequestCheckBundle\Attribute\JsonRequestCheck" instead.',
             $deprecations,
         );
+    }
+
+    public function testOldAttributeKeepsItsGetterAndItsCheck(): void
+    {
+        self::deprecationsDuring(static function (): void {
+            self::assertSame(100, (new LegacyJsonRequestCheck(100))->getMaxJsonContentSize());
+
+            try {
+                new LegacyJsonRequestCheck(0);
+                self::fail('A limit of 0 was accepted.');
+            } catch (\InvalidArgumentException $e) {
+                self::assertSame('Maximum JSON content size must be a positive integer', $e->getMessage());
+            }
+        });
+    }
+
+    public function testServiceIsStillInjectedByItsOldName(): void
+    {
+        $response = null;
+        self::deprecationsDuring(static function () use (&$response): void {
+            $response = self::send('/legacy-provider', '', method: 'GET', withLegacyController: true);
+        });
+
+        self::assertInstanceOf(Response::class, $response);
+        self::assertSame('{"limit":100}', $response->getContent());
     }
 
     /**

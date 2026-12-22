@@ -27,15 +27,15 @@ These instructions will help you install this library in your project and tell y
 composer require iwf-web/json-request-check-bundle
 ```
 
-#### Step 2: Register Bundle (Symfony < 5.0)
+#### Step 2: Register Bundle (without Symfony Flex)
 
-For Symfony versions before 5.0, you need to manually register the bundle in your `config/bundles.php`:
+[Symfony Flex](https://symfony.com/doc/current/setup/flex.html) registers the bundle for you. Without it, add the bundle to `config/bundles.php`, otherwise nothing is checked:
 
 ```php
 // config/bundles.php
 return [
     // ...
-    IWFWeb\JsonRequestCheckBundle\IWFJsonRequestCheckBundle::class => ['all' => true],
+    IWFWeb\JsonRequestCheckBundle\JsonRequestCheckBundle::class => ['all' => true],
 ];
 ```
 
@@ -68,7 +68,9 @@ To have a clue about size you can find a file with a JSON of **4kb** in the exam
 
 ### Usage
 
-#### Add the Attribute to Controller Methods
+Every JSON `POST` request is checked against `default_max_content_length`, without any attribute. Add `#[JsonRequestCheck]` only to give a route its own limit.
+
+#### Give a Route Its Own Limit
 
 ```php
 <?php
@@ -107,17 +109,16 @@ When a request exceeds the allowed size, an HTTP 413 response is automatically r
 
 ### Migrating from the `IWF` Namespace
 
-Since 1.2 the bundle lives in the `IWFWeb\JsonRequestCheckBundle` namespace. The old `IWF\JsonRequestCheckBundle` names still work until 2.0, so an update needs no code change, but they are deprecated. Replace `IWF\` with `IWFWeb\` in every `use` statement and in `config/bundles.php`.
+Since 1.2 the bundle lives in the `IWFWeb\JsonRequestCheckBundle` namespace. The old `IWF\JsonRequestCheckBundle` names still work until 2.0, but they are deprecated. To migrate:
 
-The old bundle class and the old `#[JsonRequestCheck]` attribute trigger a deprecation when they are used, which Symfony's profiler and logs show. The old names of these classes trigger none, because `catch` and `instanceof` never load a class, so search your code for them:
+- In `config/bundles.php`, replace `IWF\JsonRequestCheckBundle\IWFJsonRequestCheckBundle` with `IWFWeb\JsonRequestCheckBundle\JsonRequestCheckBundle`.
+- Everywhere else, replace `IWF\JsonRequestCheckBundle` with `IWFWeb\JsonRequestCheckBundle`.
 
-- `IWF\JsonRequestCheckBundle\Check\JsonRequestCheckerInterface`
-- `IWF\JsonRequestCheckBundle\Check\JsonRequestCheckResult`
-- `IWF\JsonRequestCheckBundle\Exception\ContentLengthMismatchException`
-- `IWF\JsonRequestCheckBundle\Exception\JsonRequestValidationException`
-- `IWF\JsonRequestCheckBundle\Exception\PayloadTooLargeException`
+The old bundle class, the old attributes and the old service IDs trigger a deprecation when they are used, which Symfony's profiler and logs show. The other old class names trigger none, because `catch`, `instanceof` and type declarations never load a class, so search your code for `IWF\JsonRequestCheckBundle`.
 
-IDEs that index `vendor/`, such as PhpStorm, mark them as deprecated.
+Two things need a change right away: a service that decorates one of the bundle's services has to name the new service ID, and the classes in the old `DependencyInjection` namespace have no old name any more.
+
+IDEs that index `vendor/`, such as PhpStorm, mark the old names as deprecated.
 
 ## Local Development Setup
 

@@ -12,3 +12,35 @@ services:
     arguments:
       $jsonRequestCheckClassMap: [] # This will be populated by JsonRequestCheckPass
       $defaultMaxContentLength: '%iwf_json_request_check.default_max_content_length%'
+
+  # The service IDs from before 1.2, until 2.0
+  IWF\JsonRequestCheckBundle\Check\Checks\MaxContentLengthChecker:
+    alias: IWFWeb\JsonRequestCheckBundle\Check\Checks\MaxContentLengthChecker
+    deprecated:
+      package: iwf-web/json-request-check-bundle
+      version: '1.2'
+      message: 'The "%alias_id%" service is deprecated, use "IWFWeb\JsonRequestCheckBundle\Check\Checks\MaxContentLengthChecker" instead.'
+  IWF\JsonRequestCheckBundle\Check\JsonRequestCheckersChain:
+    alias: IWFWeb\JsonRequestCheckBundle\Check\JsonRequestCheckersChain
+    deprecated:
+      package: iwf-web/json-request-check-bundle
+      version: '1.2'
+      message: 'The "%alias_id%" service is deprecated, use "IWFWeb\JsonRequestCheckBundle\Check\JsonRequestCheckersChain" instead.'
+  IWF\JsonRequestCheckBundle\EventSubscriber\JsonRequestCheckSubscriber:
+    alias: IWFWeb\JsonRequestCheckBundle\EventSubscriber\JsonRequestCheckSubscriber
+    deprecated:
+      package: iwf-web/json-request-check-bundle
+      version: '1.2'
+      message: 'The "%alias_id%" service is deprecated, use "IWFWeb\JsonRequestCheckBundle\EventSubscriber\JsonRequestCheckSubscriber" instead.'
+  IWF\JsonRequestCheckBundle\EventSubscriber\JsonRequestValidationExceptionSubscriber:
+    alias: IWFWeb\JsonRequestCheckBundle\EventSubscriber\JsonRequestValidationExceptionSubscriber
+    deprecated:
+      package: iwf-web/json-request-check-bundle
+      version: '1.2'
+      message: 'The "%alias_id%" service is deprecated, use "IWFWeb\JsonRequestCheckBundle\EventSubscriber\JsonRequestValidationExceptionSubscriber" instead.'
+  IWF\JsonRequestCheckBundle\Provider\MaxContentLengthValueProvider:
+    alias: IWFWeb\JsonRequestCheckBundle\Provider\MaxContentLengthValueProvider
+    deprecated:
+      package: iwf-web/json-request-check-bundle
+      version: '1.2'
+      message: 'The "%alias_id%" service is deprecated, use "IWFWeb\JsonRequestCheckBundle\Provider\MaxContentLengthValueProvider" instead.'

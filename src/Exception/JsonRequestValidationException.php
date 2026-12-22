@@ -34,11 +34,17 @@ class JsonRequestValidationException extends HttpException
     private array $errorContext;
 
     /**
-     * @param array<string, mixed> $errorContext
+     * @param array<string, mixed>  $errorContext
+     * @param array<string, string> $headers
      */
-    public function __construct(?string $message = null, array $errorContext = [], ?\Throwable $previous = null)
-    {
-        parent::__construct(self::HTTP_STATUS_CODE, $message ?? 'Invalid JSON request', $previous);
+    public function __construct(
+        ?string $message = null,
+        array $errorContext = [],
+        ?\Throwable $previous = null,
+        int $code = 0,
+        array $headers = [],
+    ) {
+        parent::__construct(self::HTTP_STATUS_CODE, $message ?? 'Invalid JSON request', $previous, $headers, $code);
         $this->errorContext = $errorContext;
     }
 

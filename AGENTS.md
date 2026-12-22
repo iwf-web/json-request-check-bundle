@@ -32,7 +32,7 @@ Flow:
 3. Invalid result → chain throws (default `JsonRequestValidationException`, or `getCustomExceptionClass()` from result, e.g. `PayloadTooLargeException`).
 4. `EventSubscriber/JsonRequestValidationExceptionSubscriber` (priority 10) catches those exceptions and emits a `JsonResponse` (413 for payload-too-large, else exception's status code).
 
-### DI wiring (compiler passes — registered in `src/IWFJsonRequestCheckBundle.php`)
+### DI wiring (compiler passes — registered in `src/JsonRequestCheckBundle.php`, whose name Symfony Flex derives from the namespace)
 
 - `JsonRequestCheckersPass`: collects services tagged `iwf.jsonRequestChecker` and calls `JsonRequestCheckersChain::addChecker()` for each. Throws `LogicException` if none found.
 - `MaxContentLengthValuePass`: wires `Provider/MaxContentLengthValueProvider` value sources.
@@ -53,8 +53,10 @@ Controllers declare overrides via `#[JsonRequestCheck(maxJsonContentSize: 1024)]
 
 `legacy/` keeps the names from before 1.2 working until 2.0, each deprecated; `src/` must not use them, apart from `MaxContentLengthValuePass` reading the old attribute.
 
-- `legacy/autoload.php` (Composer `files`, so it works with an authoritative class map): `class_alias()` up front for the exceptions, the result and the checker interface, which `catch`/`instanceof` compare by name without loading; an autoloader for the rest.
+- `legacy/autoload.php` (Composer `files`, so it works with an authoritative class map): `class_alias()` up front for the exceptions, the services, the result and the checker interface, which `catch`/`instanceof`/type declarations compare by name without loading; an autoloader for the rest.
 - `legacy/IWFJsonRequestCheckBundle.php`, `legacy/Attribute/*.php`: loaded on use, each triggers a deprecation. The old `JsonRequestCheck` attribute is a class of its own, since `getAttributes()` matches the written name and an alias would not be found.
+- `src/Resources/config/services.yaml`: the old service IDs as deprecated aliases.
+- `ContentLengthMismatchException` also accepts the constructor arguments of 1.1.
 - `legacy/deprecated-names.php`: never executed, only marks the up-front aliases `@deprecated` for IDEs. Not analysed by PHPStan, which refuses the stubs extending `final` classes.
 - Tests: `tests/Functional/LegacyNamespaceTest.php`, with the controller in `tests/Fixtures/LegacyController/`.
 

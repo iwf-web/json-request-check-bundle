@@ -10,14 +10,14 @@
  * @link      https://github.com/iwf-web/json-request-check-bundle
  */
 
-use IWFWeb\JsonRequestCheckBundle\IWFJsonRequestCheckBundle;
+use IWFWeb\JsonRequestCheckBundle\JsonRequestCheckBundle;
 
 trigger_deprecation(
     'iwf-web/json-request-check-bundle',
     '1.2',
     'The "%s" class is deprecated, use "%s" instead.',
     'IWF\JsonRequestCheckBundle\IWFJsonRequestCheckBundle',
-    IWFJsonRequestCheckBundle::class,
+    JsonRequestCheckBundle::class,
 );
 
-class_alias(IWFJsonRequestCheckBundle::class, 'IWF\JsonRequestCheckBundle\IWFJsonRequestCheckBundle');
+class_alias(JsonRequestCheckBundle::class, 'IWF\JsonRequestCheckBundle\IWFJsonRequestCheckBundle');

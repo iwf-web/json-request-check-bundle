@@ -33,7 +33,16 @@ final class JsonRequestCheck
 {
     public function __construct(
         public readonly int $maxJsonContentSize,
-    ) {}
+    ) {
+        if ($maxJsonContentSize <= 0) {
+            throw new \InvalidArgumentException('Maximum JSON content size must be a positive integer');
+        }
+    }
+
+    public function getMaxJsonContentSize(): int
+    {
+        return $this->maxJsonContentSize;
+    }
 
     public function toCurrent(): CurrentJsonRequestCheck
     {

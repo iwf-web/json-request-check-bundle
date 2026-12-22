@@ -12,7 +12,7 @@
 
 namespace IWFWeb\JsonRequestCheckBundle\Tests\Fixtures;
 
-use IWFWeb\JsonRequestCheckBundle\IWFJsonRequestCheckBundle;
+use IWFWeb\JsonRequestCheckBundle\JsonRequestCheckBundle;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -29,7 +29,7 @@ final class TestKernel extends Kernel
      */
     public function __construct(
         private readonly string $cacheRoot,
-        private readonly string $bundleClass = IWFJsonRequestCheckBundle::class,
+        private readonly string $bundleClass = JsonRequestCheckBundle::class,
         private readonly ?int $defaultMaxContentLength = null,
         private readonly bool $withLegacyController = false,
     ) {
