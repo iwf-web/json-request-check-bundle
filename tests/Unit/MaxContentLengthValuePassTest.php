@@ -17,6 +17,7 @@ use IWFWeb\JsonRequestCheckBundle\IWFWebJsonRequestCheckBundle;
 use IWFWeb\JsonRequestCheckBundle\Provider\MaxContentLengthValueProvider;
 use IWFWeb\JsonRequestCheckBundle\Tests\Fixtures\Controller\JsonController;
 use IWFWeb\JsonRequestCheckBundle\Tests\Fixtures\LegacyController\LegacyJsonController;
+use IWFWeb\JsonRequestCheckBundle\Tests\Fixtures\MisplacedAttributeController;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -39,6 +40,18 @@ final class MaxContentLengthValuePassTest extends TestCase
         });
 
         self::assertSame(100, $limits[$controller.'::limited'] ?? null);
+    }
+
+    /**
+     * The attribute belongs on a method; on the class it has never had an effect, but must not break the container.
+     */
+    public function testAttributeOnTheClassIsIgnored(): void
+    {
+        $limits = $this->compileLimits(static function (ContainerBuilder $container): void {
+            $container->register(MisplacedAttributeController::class)->setAutoconfigured(true);
+        });
+
+        self::assertSame([], $limits);
     }
 
     public function testLimitAppliesToAliasesOfTheController(): void
