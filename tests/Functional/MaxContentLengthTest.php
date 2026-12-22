@@ -12,6 +12,8 @@
 
 namespace IWFWeb\JsonRequestCheckBundle\Tests\Functional;
 
+use PHPUnit\Framework\Attributes\TestWith;
+
 /**
  * @internal
  */
@@ -49,6 +51,14 @@ final class MaxContentLengthTest extends KernelTestCase
         $form = 'data='.str_repeat('a', 500);
 
         self::assertSame(200, self::statusCode('/limited', $form, contentType: 'application/x-www-form-urlencoded'));
+    }
+
+    #[TestWith(['/limited-array'], 'array of class and method')]
+    #[TestWith(['/limited-service'], 'service ID and method')]
+    public function testRouteLimitAppliesHoweverTheControllerIsNamed(string $path): void
+    {
+        self::assertSame(200, self::statusCode($path, self::jsonOfSize(100)));
+        self::assertSame(413, self::statusCode($path, self::jsonOfSize(101)));
     }
 
     public function testRequestThatIsNotPostIsNotChecked(): void

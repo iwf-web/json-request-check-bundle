@@ -101,7 +101,7 @@ class ApiController extends AbstractController
 3. If no specific value is provided for the route, the global default value from the configuration is used.
 4. If the `Content-Length` header does not match the body, an HTTP 400 (Bad Request) is returned.
 
-Only `POST` requests with a JSON body are checked: a JSON content type (`application/json`, also with a charset), or `text/plain` with a body that starts with `{` or `[`, which is what a browser sends for a `fetch()` with a JSON string and no `Content-Type` header. Other methods, such as `PUT` and `PATCH`, are not checked, nor are forms and file uploads.
+Only `POST` requests with a JSON body are checked: a JSON content type (`application/json`, also with a charset), or `text/plain` with a body that starts with `{` or `[` (leading whitespace aside), which is what a browser sends for a `fetch()` with a JSON string and no `Content-Type` header. Other methods, such as `PUT` and `PATCH`, are not checked, nor are forms and file uploads.
 
 ### Error Messages
 

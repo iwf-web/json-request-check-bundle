@@ -28,8 +28,8 @@ readonly class MaxContentLengthChecker implements JsonRequestCheckerInterface
     public function check(Request $request): JsonRequestCheckResult
     {
         $declaredContentLength = (int) $request->headers->get('Content-Length');
-        $controller = $request->attributes->get('_controller');
-        $maxContentLength = $this->maxContentLengthValueProvider->getMaxContentLengthValue(\is_string($controller) ? $controller : '');
+        $controllerName = $this->getControllerName($request->attributes->get('_controller'));
+        $maxContentLength = $this->maxContentLengthValueProvider->getMaxContentLengthValue($controllerName);
         $actualContentLength = \strlen($request->getContent());
 
         if ($actualContentLength !== $declaredContentLength) {
@@ -63,29 +63,39 @@ readonly class MaxContentLengthChecker implements JsonRequestCheckerInterface
             return false;
         }
 
-        $contentTypeFormat = $request->getContentTypeFormat();
-        $contentTypeHeader = $request->headers->get('Content-Type', '');
+        $format = $request->getContentTypeFormat();
+        // Some supported Symfony versions, such as 6.4, only recognise media types written in lowercase.
+        $contentType = strtolower($request->headers->get('Content-Type', ''));
 
-        $isJsonFormat = \in_array($contentTypeFormat, ['json', 'txt'], true);
-        $hasJsonInContentType = str_contains($contentTypeHeader, 'json');
-
-        if (!$isJsonFormat && !$hasJsonInContentType) {
-            return false;
-        }
-
-        if ($contentTypeFormat === 'txt') {
+        if ($format === 'txt' || str_starts_with($contentType, 'text/plain')) {
             return $this->contentLooksLikeJson($request->getContent());
         }
 
-        return true;
+        return $format === 'json' || str_contains($contentType, 'json');
+    }
+
+    /**
+     * Returns the controller the way the limits are stored: "class or service ID::method".
+     */
+    private function getControllerName(mixed $controller): string
+    {
+        if (\is_array($controller) && isset($controller[0], $controller[1]) && \is_string($controller[1])) {
+            $class = \is_object($controller[0]) ? $controller[0]::class : $controller[0];
+
+            return \is_string($class) ? $class.'::'.$controller[1] : '';
+        }
+
+        if (\is_object($controller)) {
+            return $controller::class;
+        }
+
+        return \is_string($controller) ? $controller : '';
     }
 
     private function contentLooksLikeJson(string $content): bool
     {
-        if (empty($content)) {
-            return false;
-        }
+        $firstCharacter = $content[strspn($content, " \t\r\n")] ?? '';
 
-        return str_starts_with($content, '{') || str_starts_with($content, '[');
+        return $firstCharacter === '{' || $firstCharacter === '[';
     }
 }

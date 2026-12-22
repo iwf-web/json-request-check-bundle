@@ -13,6 +13,7 @@
 namespace IWFWeb\JsonRequestCheckBundle\Tests\Fixtures;
 
 use IWFWeb\JsonRequestCheckBundle\JsonRequestCheckBundle;
+use IWFWeb\JsonRequestCheckBundle\Tests\Fixtures\Controller\JsonController;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -81,6 +82,11 @@ final class TestKernel extends Kernel
                 ->tag('controller.service_arguments')
             ;
         }
+
+        $container->services()
+            ->set('test.json_controller', JsonController::class)
+            ->tag('controller.service_arguments')
+        ;
     }
 
     protected function configureRoutes(RoutingConfigurator $routes): void
@@ -88,6 +94,9 @@ final class TestKernel extends Kernel
         foreach ($this->controllerDirectories() as $directory) {
             $routes->import(__DIR__.'/'.$directory.'/', 'attribute');
         }
+
+        $routes->add('limited_array', '/limited-array')->controller([JsonController::class, 'limited'])->methods(['POST']);
+        $routes->add('limited_service', '/limited-service')->controller('test.json_controller::limited')->methods(['POST']);
     }
 
     /**

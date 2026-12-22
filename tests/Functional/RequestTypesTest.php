@@ -12,6 +12,8 @@
 
 namespace IWFWeb\JsonRequestCheckBundle\Tests\Functional;
 
+use PHPUnit\Framework\Attributes\TestWith;
+
 /**
  * The kinds of requests a browser application sends.
  *
@@ -38,6 +40,21 @@ final class RequestTypesTest extends KernelTestCase
     public function testJsonWithCharsetIsChecked(): void
     {
         self::assertSame(413, self::statusCode('/limited', self::jsonOfSize(101), contentType: 'application/json; charset=utf-8'));
+    }
+
+    /**
+     * json_decode() skips leading whitespace, so it must not hide the JSON from the check.
+     */
+    public function testLeadingWhitespaceDoesNotSkipTheCheck(): void
+    {
+        self::assertSame(413, self::statusCode('/limited', " \t\r\n".self::jsonOfSize(101), contentType: 'text/plain'));
+    }
+
+    #[TestWith(['application/JSON'])]
+    #[TestWith(['Text/Plain'])]
+    public function testContentTypeIsCaseInsensitive(string $contentType): void
+    {
+        self::assertSame(413, self::statusCode('/limited', self::jsonOfSize(101), contentType: $contentType));
     }
 
     public function testMultipartUploadIsNotChecked(): void
