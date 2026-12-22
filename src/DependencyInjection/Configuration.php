@@ -21,7 +21,7 @@ declare(strict_types=1);
  * @link      https://github.com/iwf-web/json-request-check-bundle
  */
 
-namespace IWF\JsonRequestCheckBundle\DependencyInjection;
+namespace IWFWeb\JsonRequestCheckBundle\DependencyInjection;
 
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;

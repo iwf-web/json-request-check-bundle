@@ -10,13 +10,13 @@
  * @link      https://github.com/iwf-web/json-request-check-bundle
  */
 
-namespace IWF\JsonRequestCheckBundle\Check\Checks;
+namespace IWFWeb\JsonRequestCheckBundle\Check\Checks;
 
-use IWF\JsonRequestCheckBundle\Check\JsonRequestCheckerInterface;
-use IWF\JsonRequestCheckBundle\Check\JsonRequestCheckResult;
-use IWF\JsonRequestCheckBundle\Exception\ContentLengthMismatchException;
-use IWF\JsonRequestCheckBundle\Exception\PayloadTooLargeException;
-use IWF\JsonRequestCheckBundle\Provider\MaxContentLengthValueProvider;
+use IWFWeb\JsonRequestCheckBundle\Check\JsonRequestCheckerInterface;
+use IWFWeb\JsonRequestCheckBundle\Check\JsonRequestCheckResult;
+use IWFWeb\JsonRequestCheckBundle\Exception\ContentLengthMismatchException;
+use IWFWeb\JsonRequestCheckBundle\Exception\PayloadTooLargeException;
+use IWFWeb\JsonRequestCheckBundle\Provider\MaxContentLengthValueProvider;
 use Symfony\Component\HttpFoundation\Request;
 
 readonly class MaxContentLengthChecker implements JsonRequestCheckerInterface

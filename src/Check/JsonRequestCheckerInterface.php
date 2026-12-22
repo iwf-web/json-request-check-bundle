@@ -10,9 +10,9 @@
  * @link      https://github.com/iwf-web/json-request-check-bundle
  */
 
-namespace IWF\JsonRequestCheckBundle\Check;
+namespace IWFWeb\JsonRequestCheckBundle\Check;
 
-use IWF\JsonRequestCheckBundle\Attribute\JsonRequestChecker;
+use IWFWeb\JsonRequestCheckBundle\Attribute\JsonRequestChecker;
 use Symfony\Component\HttpFoundation\Request;
 
 #[JsonRequestChecker]

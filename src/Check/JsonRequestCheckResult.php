@@ -10,7 +10,7 @@
  * @link      https://github.com/iwf-web/json-request-check-bundle
  */
 
-namespace IWF\JsonRequestCheckBundle\Check;
+namespace IWFWeb\JsonRequestCheckBundle\Check;
 
 class JsonRequestCheckResult
 {

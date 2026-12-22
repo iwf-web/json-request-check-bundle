@@ -21,11 +21,11 @@ declare(strict_types=1);
  * @link      https://github.com/iwf-web/json-request-check-bundle
  */
 
-namespace IWF\JsonRequestCheckBundle\DependencyInjection\Compiler;
+namespace IWFWeb\JsonRequestCheckBundle\DependencyInjection\Compiler;
 
-use IWF\JsonRequestCheckBundle\Attribute\JsonRequestCheck;
-use IWF\JsonRequestCheckBundle\EventSubscriber\JsonRequestCheckSubscriber;
-use IWF\JsonRequestCheckBundle\Provider\MaxContentLengthValueProvider;
+use IWFWeb\JsonRequestCheckBundle\Attribute\JsonRequestCheck;
+use IWFWeb\JsonRequestCheckBundle\EventSubscriber\JsonRequestCheckSubscriber;
+use IWFWeb\JsonRequestCheckBundle\Provider\MaxContentLengthValueProvider;
 use ReflectionClass;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;

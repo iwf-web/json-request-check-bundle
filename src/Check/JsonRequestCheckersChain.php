@@ -10,9 +10,9 @@
  * @link      https://github.com/iwf-web/json-request-check-bundle
  */
 
-namespace IWF\JsonRequestCheckBundle\Check;
+namespace IWFWeb\JsonRequestCheckBundle\Check;
 
-use IWF\JsonRequestCheckBundle\Exception\JsonRequestValidationException;
+use IWFWeb\JsonRequestCheckBundle\Exception\JsonRequestValidationException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\KernelEvent;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;

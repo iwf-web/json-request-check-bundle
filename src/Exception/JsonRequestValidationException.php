@@ -21,7 +21,7 @@ declare(strict_types=1);
  * @link      https://github.com/iwf-web/json-request-check-bundle
  */
 
-namespace IWF\JsonRequestCheckBundle\Exception;
+namespace IWFWeb\JsonRequestCheckBundle\Exception;
 
 use Symfony\Component\HttpKernel\Exception\HttpException;
 

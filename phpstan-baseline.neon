@@ -1,7 +1,7 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Method IWF\\JsonRequestCheckBundle\\Attribute\\JsonRequestChecker\:\:getPriority\(\) should return string but returns int\.$#'
+			message: '#^Method IWFWeb\\JsonRequestCheckBundle\\Attribute\\JsonRequestChecker\:\:getPriority\(\) should return string but returns int\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Attribute/JsonRequestChecker.php
@@ -13,7 +13,7 @@ parameters:
 			path: src/Check/Checks/MaxContentLengthChecker.php
 
 		-
-			message: '#^Parameter \#1 \$controllerClassAndAction of method IWF\\JsonRequestCheckBundle\\Provider\\MaxContentLengthValueProvider\:\:getMaxContentLengthValue\(\) expects string, mixed given\.$#'
+			message: '#^Parameter \#1 \$controllerClassAndAction of method IWFWeb\\JsonRequestCheckBundle\\Provider\\MaxContentLengthValueProvider\:\:getMaxContentLengthValue\(\) expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Check/Checks/MaxContentLengthChecker.php
@@ -25,7 +25,7 @@ parameters:
 			path: src/Check/JsonRequestCheckersChain.php
 
 		-
-			message: '#^Method IWF\\JsonRequestCheckBundle\\DependencyInjection\\Compiler\\JsonRequestCheckersPass\:\:collectJsonRequestCheckers\(\) should return array\<string, list\<array\<string, mixed\>\>\> but returns non\-empty\-array\<string, array\>\.$#'
+			message: '#^Method IWFWeb\\JsonRequestCheckBundle\\DependencyInjection\\Compiler\\JsonRequestCheckersPass\:\:collectJsonRequestCheckers\(\) should return array\<string, list\<array\<string, mixed\>\>\> but returns non\-empty\-array\<string, array\>\.$#'
 			identifier: return.type
 			count: 1
 			path: src/DependencyInjection/Compiler/JsonRequestCheckersPass.php
@@ -37,13 +37,13 @@ parameters:
 			path: src/DependencyInjection/Compiler/MaxContentLengthValuePass.php
 
 		-
-			message: '#^Instanceof between IWF\\JsonRequestCheckBundle\\Attribute\\JsonRequestCheck and IWF\\JsonRequestCheckBundle\\Attribute\\JsonRequestCheck will always evaluate to true\.$#'
+			message: '#^Instanceof between IWFWeb\\JsonRequestCheckBundle\\Attribute\\JsonRequestCheck and IWFWeb\\JsonRequestCheckBundle\\Attribute\\JsonRequestCheck will always evaluate to true\.$#'
 			identifier: instanceof.alwaysTrue
 			count: 1
 			path: src/DependencyInjection/Compiler/MaxContentLengthValuePass.php
 
 		-
-			message: '#^Parameter \#2 \$className of method IWF\\JsonRequestCheckBundle\\DependencyInjection\\Compiler\\MaxContentLengthValuePass\:\:processClassMethods\(\) expects string, string\|null given\.$#'
+			message: '#^Parameter \#2 \$className of method IWFWeb\\JsonRequestCheckBundle\\DependencyInjection\\Compiler\\MaxContentLengthValuePass\:\:processClassMethods\(\) expects string, string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/DependencyInjection/Compiler/MaxContentLengthValuePass.php
@@ -73,13 +73,13 @@ parameters:
 			path: src/Exception/ContentLengthMismatchException.php
 
 		-
-			message: '#^Property IWF\\JsonRequestCheckBundle\\Exception\\PayloadTooLargeException\:\:\$allowedLength \(int\|null\) does not accept mixed\.$#'
+			message: '#^Property IWFWeb\\JsonRequestCheckBundle\\Exception\\PayloadTooLargeException\:\:\$allowedLength \(int\|null\) does not accept mixed\.$#'
 			identifier: assign.propertyType
 			count: 1
 			path: src/Exception/PayloadTooLargeException.php
 
 		-
-			message: '#^Property IWF\\JsonRequestCheckBundle\\Exception\\PayloadTooLargeException\:\:\$receivedLength \(int\|null\) does not accept mixed\.$#'
+			message: '#^Property IWFWeb\\JsonRequestCheckBundle\\Exception\\PayloadTooLargeException\:\:\$receivedLength \(int\|null\) does not accept mixed\.$#'
 			identifier: assign.propertyType
 			count: 1
 			path: src/Exception/PayloadTooLargeException.php

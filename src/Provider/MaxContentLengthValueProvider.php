@@ -21,7 +21,7 @@ declare(strict_types=1);
  * @link      https://github.com/iwf-web/json-request-check-bundle
  */
 
-namespace IWF\JsonRequestCheckBundle\Provider;
+namespace IWFWeb\JsonRequestCheckBundle\Provider;
 
 /**
  * Provides the maximum content length for JSON requests based on controller configuration.

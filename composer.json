@@ -44,12 +44,15 @@
     },
     "autoload": {
         "psr-4": {
-            "IWF\\JsonRequestCheckBundle\\": "src/"
-        }
+            "IWFWeb\\JsonRequestCheckBundle\\": "src/"
+        },
+        "files": [
+            "src/legacy_autoload.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {
-            "IWF\\JsonRequestCheckBundle\\Tests\\": "tests/"
+            "IWFWeb\\JsonRequestCheckBundle\\Tests\\": "tests/"
         }
     },
     "minimum-stability": "stable",

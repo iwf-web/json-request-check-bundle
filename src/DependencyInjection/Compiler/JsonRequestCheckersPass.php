@@ -12,9 +12,9 @@ declare(strict_types=1);
  * @link      https://github.com/iwf-web/json-request-check-bundle
  */
 
-namespace IWF\JsonRequestCheckBundle\DependencyInjection\Compiler;
+namespace IWFWeb\JsonRequestCheckBundle\DependencyInjection\Compiler;
 
-use IWF\JsonRequestCheckBundle\Check\JsonRequestCheckersChain;
+use IWFWeb\JsonRequestCheckBundle\Check\JsonRequestCheckersChain;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;

@@ -21,7 +21,7 @@ declare(strict_types=1);
  * @link      https://github.com/iwf-web/json-request-check-bundle
  */
 
-namespace IWF\JsonRequestCheckBundle\Attribute;
+namespace IWFWeb\JsonRequestCheckBundle\Attribute;
 
 use Attribute;
 

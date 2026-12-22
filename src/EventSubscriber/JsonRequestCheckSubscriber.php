@@ -21,9 +21,9 @@ declare(strict_types=1);
  * @link      https://github.com/iwf-web/json-request-check-bundle
  */
 
-namespace IWF\JsonRequestCheckBundle\EventSubscriber;
+namespace IWFWeb\JsonRequestCheckBundle\EventSubscriber;
 
-use IWF\JsonRequestCheckBundle\Check\JsonRequestCheckersChain;
+use IWFWeb\JsonRequestCheckBundle\Check\JsonRequestCheckersChain;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpKernel\Event\KernelEvent;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;

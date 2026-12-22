@@ -21,9 +21,9 @@ declare(strict_types=1);
  * @link      https://github.com/iwf-web/json-request-check-bundle
  */
 
-namespace IWF\JsonRequestCheckBundle\DependencyInjection;
+namespace IWFWeb\JsonRequestCheckBundle\DependencyInjection;
 
-use IWF\JsonRequestCheckBundle\Check\JsonRequestCheckerInterface;
+use IWFWeb\JsonRequestCheckBundle\Check\JsonRequestCheckerInterface;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;

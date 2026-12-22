@@ -12,7 +12,7 @@
 
 namespace App\Controller\Api;
 
-use IWF\JsonRequestCheckBundle\Attribute\JsonRequestCheck;
+use IWFWeb\JsonRequestCheckBundle\Attribute\JsonRequestCheck;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;

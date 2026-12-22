@@ -10,7 +10,7 @@
  * @link      https://github.com/iwf-web/json-request-check-bundle
  */
 
-namespace IWF\JsonRequestCheckBundle\Attribute;
+namespace IWFWeb\JsonRequestCheckBundle\Attribute;
 
 #[\Attribute(\Attribute::TARGET_CLASS)]
 readonly class JsonRequestChecker

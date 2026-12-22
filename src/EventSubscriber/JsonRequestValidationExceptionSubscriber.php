@@ -21,10 +21,10 @@ declare(strict_types=1);
  * @link      https://github.com/iwf-web/json-request-check-bundle
  */
 
-namespace IWF\JsonRequestCheckBundle\EventSubscriber;
+namespace IWFWeb\JsonRequestCheckBundle\EventSubscriber;
 
-use IWF\JsonRequestCheckBundle\Exception\JsonRequestValidationException;
-use IWF\JsonRequestCheckBundle\Exception\PayloadTooLargeException;
+use IWFWeb\JsonRequestCheckBundle\Exception\JsonRequestValidationException;
+use IWFWeb\JsonRequestCheckBundle\Exception\PayloadTooLargeException;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
