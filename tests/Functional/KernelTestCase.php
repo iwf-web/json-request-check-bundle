@@ -35,8 +35,9 @@ abstract class KernelTestCase extends TestCase
     /**
      * Sends a request through a freshly booted test kernel.
      *
-     * @param array<string, string>         $server      Server parameters on top of the content type and length
+     * @param array<string, string>         $server                  Server parameters on top of the content type and length
      * @param class-string<BundleInterface> $bundleClass
+     * @param null|int                      $defaultMaxContentLength The bundle's `default_max_content_length`, if configured
      */
     protected static function send(
         string $path,
@@ -45,10 +46,11 @@ abstract class KernelTestCase extends TestCase
         string $contentType = 'application/json',
         array $server = [],
         string $bundleClass = IWFJsonRequestCheckBundle::class,
+        ?int $defaultMaxContentLength = null,
     ): Response {
         self::$cacheRoot ??= sys_get_temp_dir().'/json-request-check-bundle-tests-'.bin2hex(random_bytes(4));
 
-        $kernel = new TestKernel(self::$cacheRoot, $bundleClass);
+        $kernel = new TestKernel(self::$cacheRoot, $bundleClass, $defaultMaxContentLength);
         $request = Request::create($path, $method, [], [], [], [
             'CONTENT_TYPE' => $contentType,
             'CONTENT_LENGTH' => (string) \strlen($content),
@@ -72,8 +74,9 @@ abstract class KernelTestCase extends TestCase
         string $contentType = 'application/json',
         array $server = [],
         string $bundleClass = IWFJsonRequestCheckBundle::class,
+        ?int $defaultMaxContentLength = null,
     ): int {
-        return self::send($path, $content, $method, $contentType, $server, $bundleClass)->getStatusCode();
+        return self::send($path, $content, $method, $contentType, $server, $bundleClass, $defaultMaxContentLength)->getStatusCode();
     }
 
     protected static function jsonOfSize(int $bytes): string

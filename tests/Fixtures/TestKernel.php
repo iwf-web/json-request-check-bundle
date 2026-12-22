@@ -30,6 +30,7 @@ final class TestKernel extends Kernel
     public function __construct(
         private readonly string $cacheRoot,
         private readonly string $bundleClass = IWFJsonRequestCheckBundle::class,
+        private readonly ?int $defaultMaxContentLength = null,
     ) {
         parent::__construct('test', false);
     }
@@ -47,12 +48,12 @@ final class TestKernel extends Kernel
 
     public function getCacheDir(): string
     {
-        return $this->cacheRoot.'/'.md5($this->bundleClass).'/cache';
+        return $this->cacheRoot.'/'.$this->variant().'/cache';
     }
 
     public function getLogDir(): string
     {
-        return $this->cacheRoot.'/'.md5($this->bundleClass).'/log';
+        return $this->cacheRoot.'/'.$this->variant().'/log';
     }
 
     protected function configureContainer(ContainerConfigurator $container): void
@@ -65,6 +66,12 @@ final class TestKernel extends Kernel
             'php_errors' => ['log' => true],
         ]);
 
+        if ($this->defaultMaxContentLength !== null) {
+            $container->extension('iwf_json_request_check', [
+                'default_max_content_length' => $this->defaultMaxContentLength,
+            ]);
+        }
+
         $container->services()
             ->load(__NAMESPACE__.'\Controller\\', __DIR__.'/Controller/')
             ->autowire()
@@ -76,5 +83,10 @@ final class TestKernel extends Kernel
     protected function configureRoutes(RoutingConfigurator $routes): void
     {
         $routes->import(__DIR__.'/Controller/', 'attribute');
+    }
+
+    private function variant(): string
+    {
+        return md5($this->bundleClass.'|'.$this->defaultMaxContentLength);
     }
 }
