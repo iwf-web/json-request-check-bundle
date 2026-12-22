@@ -5,6 +5,9 @@
 /src/ -export-ignore
 /src/** -export-ignore
 
+/legacy/ -export-ignore
+/legacy/** -export-ignore
+
 /composer.json -export-ignore
 
 /CHANGELOG.md -export-ignore

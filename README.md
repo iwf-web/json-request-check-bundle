@@ -105,6 +105,20 @@ Only `POST` requests with a JSON body are checked: a JSON content type (`applica
 
 When a request exceeds the allowed size, an HTTP 413 response is automatically returned with the message "JSON payload too large" along with details about the received size and maximum allowed size.
 
+### Migrating from the `IWF` Namespace
+
+Since 1.2 the bundle lives in the `IWFWeb\JsonRequestCheckBundle` namespace. The old `IWF\JsonRequestCheckBundle` names still work until 2.0, so an update needs no code change, but they are deprecated. Replace `IWF\` with `IWFWeb\` in every `use` statement and in `config/bundles.php`.
+
+The old bundle class and the old `#[JsonRequestCheck]` attribute trigger a deprecation when they are used, which Symfony's profiler and logs show. The old names of these classes trigger none, because `catch` and `instanceof` never load a class, so search your code for them:
+
+- `IWF\JsonRequestCheckBundle\Check\JsonRequestCheckerInterface`
+- `IWF\JsonRequestCheckBundle\Check\JsonRequestCheckResult`
+- `IWF\JsonRequestCheckBundle\Exception\ContentLengthMismatchException`
+- `IWF\JsonRequestCheckBundle\Exception\JsonRequestValidationException`
+- `IWF\JsonRequestCheckBundle\Exception\PayloadTooLargeException`
+
+IDEs that index `vendor/`, such as PhpStorm, mark them as deprecated.
+
 ## Local Development Setup
 
 ### Installing Development Tools

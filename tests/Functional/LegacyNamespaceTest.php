@@ -1,0 +1,109 @@
+<?php declare(strict_types=1);
+
+/**
+ * JSON Request Check Bundle
+ *
+ * @package   JsonRequestCheckBundle
+ * @author    IWF Web Solutions <web-solutions@iwf.ch>
+ * @copyright Copyright (c) 2024-2026 IWF Web Solutions <web-solutions@iwf.ch>
+ * @license   https://github.com/iwf-web/json-request-check-bundle/blob/main/LICENSE.txt MIT License
+ * @link      https://github.com/iwf-web/json-request-check-bundle
+ */
+
+namespace IWFWeb\JsonRequestCheckBundle\Tests\Functional;
+
+use IWFWeb\JsonRequestCheckBundle\Check\Checks\MaxContentLengthChecker;
+use IWFWeb\JsonRequestCheckBundle\Exception\ContentLengthMismatchException;
+use IWFWeb\JsonRequestCheckBundle\Exception\PayloadTooLargeException;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+
+/**
+ * The names from before the move to the IWFWeb namespace keep working, each with a deprecation.
+ *
+ * Every test runs in its own process: PHP loads a class, and with it its deprecation, only once per process.
+ *
+ * @internal
+ */
+#[RunTestsInSeparateProcesses]
+final class LegacyNamespaceTest extends KernelTestCase
+{
+    public function testOldBundleClassStillEnforcesTheLimits(): void
+    {
+        $deprecations = self::deprecationsDuring(static function (): void {
+            self::assertSame(413, self::statusCode(
+                '/limited',
+                self::jsonOfSize(101),
+                bundleClass: 'IWF\JsonRequestCheckBundle\IWFJsonRequestCheckBundle',
+            ));
+        });
+
+        self::assertContains(
+            'Since iwf-web/json-request-check-bundle 1.2: The "IWF\JsonRequestCheckBundle\IWFJsonRequestCheckBundle" class is deprecated, use "IWFWeb\JsonRequestCheckBundle\IWFJsonRequestCheckBundle" instead.',
+            $deprecations,
+        );
+    }
+
+    public function testOldAttributeStillLimitsItsRoute(): void
+    {
+        $deprecations = self::deprecationsDuring(static function (): void {
+            self::assertSame(200, self::statusCode('/legacy-limited', self::jsonOfSize(100), withLegacyController: true));
+            self::assertSame(413, self::statusCode('/legacy-limited', self::jsonOfSize(101), withLegacyController: true));
+        });
+
+        self::assertContains(
+            'Since iwf-web/json-request-check-bundle 1.2: The "IWF\JsonRequestCheckBundle\Attribute\JsonRequestCheck" attribute is deprecated, use "IWFWeb\JsonRequestCheckBundle\Attribute\JsonRequestCheck" instead.',
+            $deprecations,
+        );
+    }
+
+    /**
+     * A catch compares by name without loading the class, so this only works if the old name already exists.
+     */
+    public function testOldExceptionNameStillCatchesTheThrownException(): void
+    {
+        $caught = null;
+
+        try {
+            throw new PayloadTooLargeException();
+        } catch (\IWF\JsonRequestCheckBundle\Exception\PayloadTooLargeException $e) {
+            $caught = $e;
+        }
+
+        self::assertInstanceOf(PayloadTooLargeException::class, $caught);
+        self::assertTrue(is_subclass_of(ContentLengthMismatchException::class, 'IWF\JsonRequestCheckBundle\Exception\JsonRequestValidationException'));
+    }
+
+    public function testOldCheckerInterfaceStillMatchesTheCheckers(): void
+    {
+        self::assertTrue(is_subclass_of(MaxContentLengthChecker::class, 'IWF\JsonRequestCheckBundle\Check\JsonRequestCheckerInterface'));
+    }
+
+    /**
+     * Symfony triggers deprecations silenced, so PHPUnit would not report them: collect them directly.
+     *
+     * @return list<string>
+     */
+    private static function deprecationsDuring(callable $callback): array
+    {
+        $deprecations = [];
+        set_error_handler(static function (int $level, string $message) use (&$deprecations): bool {
+            if ($level !== E_USER_DEPRECATED) {
+                return false;
+            }
+
+            if (str_starts_with($message, 'Since iwf-web/json-request-check-bundle')) {
+                $deprecations[] = $message;
+            }
+
+            return true;
+        });
+
+        try {
+            $callback();
+        } finally {
+            restore_error_handler();
+        }
+
+        return $deprecations;
+    }
+}

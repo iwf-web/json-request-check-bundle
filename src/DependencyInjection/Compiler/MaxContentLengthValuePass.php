@@ -23,6 +23,7 @@ declare(strict_types=1);
 
 namespace IWFWeb\JsonRequestCheckBundle\DependencyInjection\Compiler;
 
+use IWF\JsonRequestCheckBundle\Attribute\JsonRequestCheck as LegacyJsonRequestCheck;
 use IWFWeb\JsonRequestCheckBundle\Attribute\JsonRequestCheck;
 use IWFWeb\JsonRequestCheckBundle\EventSubscriber\JsonRequestCheckSubscriber;
 use IWFWeb\JsonRequestCheckBundle\Provider\MaxContentLengthValueProvider;
@@ -129,7 +130,10 @@ final class MaxContentLengthValuePass implements CompilerPassInterface
         $publicNonStaticMethods = $reflClass->getMethods(\ReflectionMethod::IS_PUBLIC | ~\ReflectionMethod::IS_STATIC);
 
         foreach ($publicNonStaticMethods as $reflMethod) {
-            $attributes = $reflMethod->getAttributes(JsonRequestCheck::class);
+            $attributes = [
+                ...$reflMethod->getAttributes(JsonRequestCheck::class),
+                ...$reflMethod->getAttributes(LegacyJsonRequestCheck::class),
+            ];
 
             if (empty($attributes)) {
                 continue;
@@ -142,10 +146,10 @@ final class MaxContentLengthValuePass implements CompilerPassInterface
     /**
      * Adds the method configuration to the class map.
      *
-     * @param \ReflectionAttribute<JsonRequestCheck> $attribute                The JsonRequestCheck attribute
-     * @param string                                 $className                The class name of the controller
-     * @param string                                 $methodName               The method name
-     * @param array<string, int>                     $jsonRequestCheckClassMap The map of controller to content length
+     * @param \ReflectionAttribute<JsonRequestCheck|LegacyJsonRequestCheck> $attribute                The JsonRequestCheck attribute
+     * @param string                                                        $className                The class name of the controller
+     * @param string                                                        $methodName               The method name
+     * @param array<string, int>                                            $jsonRequestCheckClassMap The map of controller to content length
      *
      * @throws ServiceNotFoundException If a service cannot be found
      */
@@ -158,6 +162,10 @@ final class MaxContentLengthValuePass implements CompilerPassInterface
         try {
             $classMapKey = \sprintf('%s::%s', $className, $methodName);
             $attributeInstance = $attribute->newInstance();
+
+            if ($attributeInstance instanceof LegacyJsonRequestCheck) {
+                $attributeInstance = $attributeInstance->toCurrent();
+            }
 
             if ($attributeInstance instanceof JsonRequestCheck) {
                 $jsonRequestCheckClassMap[$classMapKey] = $attributeInstance->getMaxJsonContentSize();

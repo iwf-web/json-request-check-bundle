@@ -38,6 +38,7 @@ abstract class KernelTestCase extends TestCase
      * @param array<string, string>         $server                  Server parameters on top of the content type and length
      * @param class-string<BundleInterface> $bundleClass
      * @param null|int                      $defaultMaxContentLength The bundle's `default_max_content_length`, if configured
+     * @param bool                          $withLegacyController    Also load the controller that uses the deprecated attribute
      */
     protected static function send(
         string $path,
@@ -47,10 +48,11 @@ abstract class KernelTestCase extends TestCase
         array $server = [],
         string $bundleClass = IWFJsonRequestCheckBundle::class,
         ?int $defaultMaxContentLength = null,
+        bool $withLegacyController = false,
     ): Response {
         self::$cacheRoot ??= sys_get_temp_dir().'/json-request-check-bundle-tests-'.bin2hex(random_bytes(4));
 
-        $kernel = new TestKernel(self::$cacheRoot, $bundleClass, $defaultMaxContentLength);
+        $kernel = new TestKernel(self::$cacheRoot, $bundleClass, $defaultMaxContentLength, $withLegacyController);
         $request = Request::create($path, $method, [], [], [], [
             'CONTENT_TYPE' => $contentType,
             'CONTENT_LENGTH' => (string) \strlen($content),
@@ -75,8 +77,9 @@ abstract class KernelTestCase extends TestCase
         array $server = [],
         string $bundleClass = IWFJsonRequestCheckBundle::class,
         ?int $defaultMaxContentLength = null,
+        bool $withLegacyController = false,
     ): int {
-        return self::send($path, $content, $method, $contentType, $server, $bundleClass, $defaultMaxContentLength)->getStatusCode();
+        return self::send($path, $content, $method, $contentType, $server, $bundleClass, $defaultMaxContentLength, $withLegacyController)->getStatusCode();
     }
 
     protected static function jsonOfSize(int $bytes): string

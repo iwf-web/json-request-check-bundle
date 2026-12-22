@@ -31,6 +31,7 @@ final class TestKernel extends Kernel
         private readonly string $cacheRoot,
         private readonly string $bundleClass = IWFJsonRequestCheckBundle::class,
         private readonly ?int $defaultMaxContentLength = null,
+        private readonly bool $withLegacyController = false,
     ) {
         parent::__construct('test', false);
     }
@@ -72,21 +73,33 @@ final class TestKernel extends Kernel
             ]);
         }
 
-        $container->services()
-            ->load(__NAMESPACE__.'\Controller\\', __DIR__.'/Controller/')
-            ->autowire()
-            ->autoconfigure()
-            ->tag('controller.service_arguments')
-        ;
+        foreach ($this->controllerDirectories() as $directory) {
+            $container->services()
+                ->load(__NAMESPACE__.'\\'.$directory.'\\', __DIR__.'/'.$directory.'/')
+                ->autowire()
+                ->autoconfigure()
+                ->tag('controller.service_arguments')
+            ;
+        }
     }
 
     protected function configureRoutes(RoutingConfigurator $routes): void
     {
-        $routes->import(__DIR__.'/Controller/', 'attribute');
+        foreach ($this->controllerDirectories() as $directory) {
+            $routes->import(__DIR__.'/'.$directory.'/', 'attribute');
+        }
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function controllerDirectories(): array
+    {
+        return $this->withLegacyController ? ['Controller', 'LegacyController'] : ['Controller'];
     }
 
     private function variant(): string
     {
-        return md5($this->bundleClass.'|'.$this->defaultMaxContentLength);
+        return md5($this->bundleClass.'|'.$this->defaultMaxContentLength.'|'.(int) $this->withLegacyController);
     }
 }

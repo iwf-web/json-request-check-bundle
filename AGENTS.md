@@ -49,6 +49,15 @@ Controllers declare overrides via `#[JsonRequestCheck(maxJsonContentSize: 1024)]
 2. Register service and tag with `iwf.jsonRequestChecker` (or annotate the class with `#[JsonRequestChecker(priority: …)]` — class-level attribute in `src/Attribute/JsonRequestChecker.php`).
 3. Optionally set custom exception class on the result for tailored HTTP status.
 
+### Old `IWF` namespace
+
+`legacy/` keeps the names from before 1.2 working until 2.0, each deprecated; `src/` must not use them, apart from `MaxContentLengthValuePass` reading the old attribute.
+
+- `legacy/autoload.php` (Composer `files`, so it works with an authoritative class map): `class_alias()` up front for the exceptions, the result and the checker interface, which `catch`/`instanceof` compare by name without loading; an autoloader for the rest.
+- `legacy/IWFJsonRequestCheckBundle.php`, `legacy/Attribute/*.php`: loaded on use, each triggers a deprecation. The old `JsonRequestCheck` attribute is a class of its own, since `getAttributes()` matches the written name and an alias would not be found.
+- `legacy/deprecated-names.php`: never executed, only marks the up-front aliases `@deprecated` for IDEs. Not analysed by PHPStan, which refuses the stubs extending `final` classes.
+- Tests: `tests/Functional/LegacyNamespaceTest.php`, with the controller in `tests/Fixtures/LegacyController/`.
+
 ## Release
 
 `release-please` driven (`.github/release-please-manifest.json`, `.github/release-please-config.json`). Conventional Commits required.
