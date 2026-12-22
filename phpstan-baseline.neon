@@ -61,12 +61,6 @@ parameters:
 			path: src/EventSubscriber/JsonRequestCheckSubscriber.php
 
 		-
-			message: '#^Parameter \#5 \$code of method Symfony\\Component\\HttpKernel\\Exception\\HttpException\:\:__construct\(\) expects int, int\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Exception/ContentLengthMismatchException.php
-
-		-
 			message: '#^Property IWFWeb\\JsonRequestCheckBundle\\Exception\\PayloadTooLargeException\:\:\$allowedLength \(int\|null\) does not accept mixed\.$#'
 			identifier: assign.propertyType
 			count: 1

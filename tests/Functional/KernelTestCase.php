@@ -17,6 +17,7 @@ use IWFWeb\JsonRequestCheckBundle\Tests\Fixtures\TestKernel;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Bundle\BundleInterface;
 
 abstract class KernelTestCase extends TestCase
@@ -32,9 +33,36 @@ abstract class KernelTestCase extends TestCase
     }
 
     /**
-     * Sends a request through a freshly booted test kernel and returns the response's status code.
+     * Sends a request through a freshly booted test kernel.
      *
      * @param array<string, string>         $server      Server parameters on top of the content type and length
+     * @param class-string<BundleInterface> $bundleClass
+     */
+    protected static function send(
+        string $path,
+        string $content,
+        string $method = 'POST',
+        string $contentType = 'application/json',
+        array $server = [],
+        string $bundleClass = IWFJsonRequestCheckBundle::class,
+    ): Response {
+        self::$cacheRoot ??= sys_get_temp_dir().'/json-request-check-bundle-tests-'.bin2hex(random_bytes(4));
+
+        $kernel = new TestKernel(self::$cacheRoot, $bundleClass);
+        $request = Request::create($path, $method, [], [], [], [
+            'CONTENT_TYPE' => $contentType,
+            'CONTENT_LENGTH' => (string) \strlen($content),
+            ...$server,
+        ], $content);
+
+        $response = $kernel->handle($request);
+        $kernel->shutdown();
+
+        return $response;
+    }
+
+    /**
+     * @param array<string, string>         $server
      * @param class-string<BundleInterface> $bundleClass
      */
     protected static function statusCode(
@@ -45,19 +73,7 @@ abstract class KernelTestCase extends TestCase
         array $server = [],
         string $bundleClass = IWFJsonRequestCheckBundle::class,
     ): int {
-        self::$cacheRoot ??= sys_get_temp_dir().'/json-request-check-bundle-tests-'.bin2hex(random_bytes(4));
-
-        $kernel = new TestKernel(self::$cacheRoot, $bundleClass);
-        $request = Request::create($path, $method, [], [], [], [
-            'CONTENT_TYPE' => $contentType,
-            'CONTENT_LENGTH' => (string) \strlen($content),
-            ...$server,
-        ], $content);
-
-        $statusCode = $kernel->handle($request)->getStatusCode();
-        $kernel->shutdown();
-
-        return $statusCode;
+        return self::send($path, $content, $method, $contentType, $server, $bundleClass)->getStatusCode();
     }
 
     protected static function jsonOfSize(int $bytes): string

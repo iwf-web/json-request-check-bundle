@@ -23,11 +23,12 @@ declare(strict_types=1);
 
 namespace IWFWeb\JsonRequestCheckBundle\Exception;
 
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class JsonRequestValidationException extends HttpException
 {
-    public const HTTP_STATUS_CODE = 400;
+    public const HTTP_STATUS_CODE = Response::HTTP_BAD_REQUEST;
 
     /** @var array<string, mixed> */
     private array $errorContext;

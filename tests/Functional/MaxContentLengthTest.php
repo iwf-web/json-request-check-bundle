@@ -33,6 +33,17 @@ final class MaxContentLengthTest extends KernelTestCase
         self::assertSame(413, self::statusCode('/default', self::jsonOfSize(10241)));
     }
 
+    public function testDeclaredLengthThatDoesNotMatchTheBodyIsRejected(): void
+    {
+        $response = self::send('/limited', self::jsonOfSize(50), server: ['CONTENT_LENGTH' => '10']);
+
+        self::assertSame(400, $response->getStatusCode());
+        self::assertSame(
+            '{"error":"Content-Length header does not match actual content length"}',
+            $response->getContent(),
+        );
+    }
+
     public function testBodyThatIsNotJsonIsNotChecked(): void
     {
         $form = 'data='.str_repeat('a', 500);

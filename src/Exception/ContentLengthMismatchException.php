@@ -23,20 +23,18 @@ declare(strict_types=1);
 
 namespace IWFWeb\JsonRequestCheckBundle\Exception;
 
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\Exception\HttpException;
-
-final class ContentLengthMismatchException extends HttpException
+final class ContentLengthMismatchException extends JsonRequestValidationException
 {
     /**
-     * @param array<string, string> $headers
+     * @param null|string          $message      Custom error message (if null, the default message is used)
+     * @param array<string, mixed> $errorContext Context describing the violation
      */
-    public function __construct(
-        string $message = 'Content-Length header does not match actual content length',
-        ?\Throwable $previous = null,
-        array $headers = [],
-        ?int $code = 0,
-    ) {
-        parent::__construct(Response::HTTP_BAD_REQUEST, $message, $previous, $headers, $code);
+    public function __construct(?string $message = null, array $errorContext = [], ?\Throwable $previous = null)
+    {
+        parent::__construct(
+            $message ?? 'Content-Length header does not match actual content length',
+            $errorContext,
+            $previous,
+        );
     }
 }
