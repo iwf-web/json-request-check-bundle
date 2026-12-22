@@ -151,11 +151,6 @@ Run PHPStan analysis:
 tools/vendor/bin/phpstan analyse
 ```
 
-Generate PHPStan baseline for existing issues:
-```bash
-tools/vendor/bin/phpstan analyse --generate-baseline
-```
-
 ### Running the Tests
 
 The tests boot the bundle in a small Symfony test kernel and send real requests through it:

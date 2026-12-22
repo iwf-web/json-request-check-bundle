@@ -51,12 +51,6 @@ readonly class JsonRequestCheckSubscriber implements EventSubscriberInterface
             return;
         }
 
-        try {
-            $this->checkersChain->checkEvent($event);
-        } catch (HttpExceptionInterface $e) {
-            if (true) {
-                throw $e;
-            }
-        }
+        $this->checkersChain->checkEvent($event);
     }
 }

@@ -12,6 +12,9 @@
 
 namespace IWFWeb\JsonRequestCheckBundle\Check;
 
+use IWFWeb\JsonRequestCheckBundle\Exception\JsonRequestValidationException;
+use IWFWeb\JsonRequestCheckBundle\Exception\PayloadTooLargeException;
+
 class JsonRequestCheckResult
 {
     private bool $valid;
@@ -20,6 +23,7 @@ class JsonRequestCheckResult
     /** @var array<string, mixed> */
     private array $errorContext = [];
 
+    /** @var null|class-string<JsonRequestValidationException|PayloadTooLargeException> */
     private ?string $customExceptionClass = null;
 
     private function __construct(bool $valid)
@@ -33,7 +37,8 @@ class JsonRequestCheckResult
     }
 
     /**
-     * @param array<string, mixed> $errorContext
+     * @param array<string, mixed>                                                       $errorContext
+     * @param null|class-string<JsonRequestValidationException|PayloadTooLargeException> $customExceptionClass
      */
     public static function createInvalid(?string $errorMessage = null, array $errorContext = [], ?string $customExceptionClass = null): self
     {
@@ -63,6 +68,9 @@ class JsonRequestCheckResult
         return $this->errorContext;
     }
 
+    /**
+     * @return null|class-string<JsonRequestValidationException|PayloadTooLargeException>
+     */
     public function getCustomExceptionClass(): ?string
     {
         return $this->customExceptionClass;

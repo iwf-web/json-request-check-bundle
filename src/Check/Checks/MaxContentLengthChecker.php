@@ -28,8 +28,8 @@ readonly class MaxContentLengthChecker implements JsonRequestCheckerInterface
     public function check(Request $request): JsonRequestCheckResult
     {
         $declaredContentLength = (int) $request->headers->get('Content-Length');
-        $controllerClassAndAction = $request->attributes->get('_controller');
-        $maxContentLength = $this->maxContentLengthValueProvider->getMaxContentLengthValue($controllerClassAndAction);
+        $controller = $request->attributes->get('_controller');
+        $maxContentLength = $this->maxContentLengthValueProvider->getMaxContentLengthValue(\is_string($controller) ? $controller : '');
         $actualContentLength = \strlen($request->getContent());
 
         if ($actualContentLength !== $declaredContentLength) {

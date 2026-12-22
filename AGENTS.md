@@ -14,12 +14,12 @@ Dev tools live in `tools/` as a separate Composer install (php-cs-fixer, phpstan
 - `composer tools:install` — install dev tools into `tools/vendor`
 - `composer lint` — php-cs-fixer check + phpstan (read-only)
 - `composer fix` — apply php-cs-fixer fixes
-- `composer phpstan` / `composer phpstan:baseline` — static analysis / regen baseline
+- `composer phpstan` — static analysis (no baseline: fix new errors instead of recording them)
 - `composer php-cs-fixer:check` / `composer php-cs-fixer:fix`
 
 Direct binaries also work: `tools/vendor/bin/phpstan analyse`, `tools/vendor/bin/php-cs-fixer fix`.
 
-PHPStan config: `phpstan.dist.neon` (with `phpstan-baseline.neon`). PHP-CS-Fixer config: `.php-cs-fixer.dist.php` (uses `iwf-web/php-coding-standard`).
+PHPStan config: `phpstan.dist.neon`. PHP-CS-Fixer config: `.php-cs-fixer.dist.php` (uses `iwf-web/php-coding-standard`).
 
 ## Architecture
 
@@ -65,4 +65,3 @@ Controllers declare overrides via `#[JsonRequestCheck(maxJsonContentSize: 1024)]
 ## Known quirks
 
 - `JsonRequestCheckersChain::$checkers` lacks a typed property declaration (commented `TODO currently php 7 syntax`). Don't "modernize" without a reason.
-- `JsonRequestChecker::getPriority()` returns `string` but type is `int` — existing bug, leave unless fixing intentionally.

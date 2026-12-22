@@ -70,7 +70,6 @@
         "php-cs-fixer:check": "tools/vendor/bin/php-cs-fixer check --diff",
         "php-cs-fixer:fix": "tools/vendor/bin/php-cs-fixer fix",
         "phpstan": "tools/vendor/bin/phpstan analyse",
-        "phpstan:baseline": "tools/vendor/bin/phpstan analyse --generate-baseline",
         "test": "phpunit",
         "lint": [
             "@php-cs-fixer:check",
@@ -86,7 +85,6 @@
         "php-cs-fixer:check": "Run php-cs-fixer in dry-run mode and show a diff of style violations",
         "php-cs-fixer:fix": "Run php-cs-fixer and apply style fixes in place",
         "phpstan": "Run phpstan static analysis using phpstan.dist.neon",
-        "phpstan:baseline": "Regenerate the phpstan baseline file",
         "test": "Run the phpunit test suite",
         "lint": "Run all read-only checks (php-cs-fixer:check + phpstan)",
         "fix": "Run all auto-fixers (php-cs-fixer:fix)"

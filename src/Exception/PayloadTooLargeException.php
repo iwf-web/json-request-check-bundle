@@ -60,8 +60,10 @@ final class PayloadTooLargeException extends HttpException
         int $code = 0,
         array $headers = [],
     ) {
-        $this->receivedLength = $errorContext['receivedLength'] ?? null;
-        $this->allowedLength = $errorContext['allowedLength'] ?? null;
+        $receivedLength = $errorContext['receivedLength'] ?? null;
+        $allowedLength = $errorContext['allowedLength'] ?? null;
+        $this->receivedLength = \is_int($receivedLength) ? $receivedLength : null;
+        $this->allowedLength = \is_int($allowedLength) ? $allowedLength : null;
 
         $message ??= $this->generateDefaultMessage();
 

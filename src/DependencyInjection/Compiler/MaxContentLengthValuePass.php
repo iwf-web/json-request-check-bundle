@@ -86,6 +86,11 @@ final class MaxContentLengthValuePass implements CompilerPassInterface
 
         foreach ($controllerDefinitions as $serviceDefinition) {
             $className = $serviceDefinition->getClass();
+
+            if ($className === null) {
+                continue;
+            }
+
             $reflClass = $container->getReflectionClass($className);
 
             if (!$reflClass instanceof \ReflectionClass) {
@@ -167,9 +172,7 @@ final class MaxContentLengthValuePass implements CompilerPassInterface
                 $attributeInstance = $attributeInstance->toCurrent();
             }
 
-            if ($attributeInstance instanceof JsonRequestCheck) {
-                $jsonRequestCheckClassMap[$classMapKey] = $attributeInstance->getMaxJsonContentSize();
-            }
+            $jsonRequestCheckClassMap[$classMapKey] = $attributeInstance->getMaxJsonContentSize();
         } catch (ServiceNotFoundException $e) {
             $this->throwServiceNotFoundException($e, $classMapKey);
         } catch (\Exception $e) {
@@ -198,7 +201,7 @@ final class MaxContentLengthValuePass implements CompilerPassInterface
      *
      * @throws ServiceNotFoundException
      */
-    private function throwServiceNotFoundException(\Exception|ServiceNotFoundException $e, string $calledFrom): void
+    private function throwServiceNotFoundException(ServiceNotFoundException $e, string $calledFrom): never
     {
         throw new ServiceNotFoundException(
             id: $e->getId(),

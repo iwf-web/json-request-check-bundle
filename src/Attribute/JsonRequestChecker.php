@@ -17,7 +17,7 @@ readonly class JsonRequestChecker
 {
     public function __construct(private int $priority = 0) {}
 
-    public function getPriority(): string
+    public function getPriority(): int
     {
         return $this->priority;
     }

@@ -25,9 +25,9 @@ class JsonRequestCheckersPass implements CompilerPassInterface
     public function process(ContainerBuilder $container): void
     {
         $chainDefinition = $this->findChainDefinition($container);
-        $taggedCheckers = $this->collectJsonRequestCheckers($container);
+        $checkerIds = $this->collectJsonRequestCheckerIds($container);
 
-        $this->appendToChain($chainDefinition, $taggedCheckers);
+        $this->appendToChain($chainDefinition, $checkerIds);
     }
 
     private function findChainDefinition(ContainerBuilder $container): Definition
@@ -42,24 +42,24 @@ class JsonRequestCheckersPass implements CompilerPassInterface
     }
 
     /**
-     * @return array<string, list<array<string, mixed>>>
+     * @return list<string>
      */
-    private function collectJsonRequestCheckers(ContainerBuilder $container): array
+    private function collectJsonRequestCheckerIds(ContainerBuilder $container): array
     {
-        $checkers = $container->findTaggedServiceIds('iwf.jsonRequestChecker');
-        if (empty($checkers)) {
+        $checkerIds = array_keys($container->findTaggedServiceIds('iwf.jsonRequestChecker'));
+        if ($checkerIds === []) {
             throw new \LogicException('No checkers found');
         }
 
-        return $checkers;
+        return $checkerIds;
     }
 
     /**
-     * @param array<string, list<array<string, mixed>>> $checkers
+     * @param list<string> $checkerIds
      */
-    private function appendToChain(Definition $chainDefinition, array $checkers): void
+    private function appendToChain(Definition $chainDefinition, array $checkerIds): void
     {
-        foreach ($checkers as $id => $tags) {
+        foreach ($checkerIds as $id) {
             $chainDefinition->addMethodCall('addChecker', [new Reference($id)]);
         }
     }
