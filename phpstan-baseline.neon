@@ -7,12 +7,6 @@ parameters:
 			path: src/Attribute/JsonRequestChecker.php
 
 		-
-			message: '#^Cannot cast mixed to int\.$#'
-			identifier: cast.int
-			count: 2
-			path: src/Check/Checks/MaxContentLengthChecker.php
-
-		-
 			message: '#^Parameter \#1 \$controllerClassAndAction of method IWFWeb\\JsonRequestCheckBundle\\Provider\\MaxContentLengthValueProvider\:\:getMaxContentLengthValue\(\) expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 1

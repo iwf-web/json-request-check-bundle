@@ -51,7 +51,6 @@ abstract class KernelTestCase extends TestCase
         $request = Request::create($path, $method, [], [], [], [
             'CONTENT_TYPE' => $contentType,
             'CONTENT_LENGTH' => (string) \strlen($content),
-            'HTTP_CONTENT_LENGTH' => (string) \strlen($content),
             ...$server,
         ], $content);
 
