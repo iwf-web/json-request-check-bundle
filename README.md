@@ -16,7 +16,7 @@ These instructions will help you install this library in your project and tell y
 ### Prerequisites
 
 - PHP 8.2 or higher
-- Symfony 6.0 or higher
+- Symfony 6.2 to 7.4
 - Composer for dependency management
 
 ### Installing
