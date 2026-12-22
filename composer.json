@@ -2,13 +2,39 @@
     "name": "iwf-web/json-request-check-bundle",
     "description": "Symfony bundle to protect against HashDos attacks by limiting JSON request size",
     "type": "symfony-bundle",
+    "keywords": [
+        "symfony",
+        "bundle",
+        "json",
+        "request",
+        "dos",
+        "hashdos",
+        "security"
+    ],
+    "homepage": "https://github.com/iwf-web/json-request-check-bundle",
     "license": "MIT",
     "authors": [
         {
+            "name": "D3strukt0r",
+            "email": "dev@d3strukt0r.dev",
+            "homepage": "https://github.com/D3strukt0r",
+            "role": "Maintainer"
+        },
+        {
             "name": "Nick Steinwand",
-            "email": "n.steinwand@iwf.ch"
+            "email": "n.steinwand@iwf.ch",
+            "homepage": "https://github.com/steinwandnick",
+            "role": "Developer"
         }
     ],
+    "support": {
+        "email": "developer@iwf.ch",
+        "issues": "https://github.com/iwf-web/json-request-check-bundle/issues",
+        "forum": "https://github.com/iwf-web/json-request-check-bundle/discussions",
+        "wiki": "https://github.com/iwf-web/json-request-check-bundle/wiki",
+        "source": "https://github.com/iwf-web/json-request-check-bundle",
+        "docs": "https://github.com/iwf-web/json-request-check-bundle/blob/main/README.md"
+    },
     "require": {
         "php": ">=8.2",
         "symfony/framework-bundle": "^6.0 || ^7.0",
@@ -27,6 +53,9 @@
         }
     },
     "minimum-stability": "stable",
+    "config": {
+        "sort-packages": true
+    },
     "scripts": {
         "tools:install": "@composer install --working-dir=tools",
         "tools:update": "@composer update --working-dir=tools",
