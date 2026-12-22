@@ -14,18 +14,15 @@ namespace IWFWeb\JsonRequestCheckBundle\Tests\Fixtures\Controller;
 
 use IWFWeb\JsonRequestCheckBundle\Attribute\JsonRequestCheck;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\Routing\Attribute\Route;
 
 final class JsonController
 {
-    #[Route('/limited', methods: ['POST'])]
     #[JsonRequestCheck(maxJsonContentSize: 100)]
     public function limited(): JsonResponse
     {
         return new JsonResponse(['ok' => true]);
     }
 
-    #[Route('/default', methods: ['POST', 'PUT', 'PATCH'])]
     public function default(): JsonResponse
     {
         return new JsonResponse(['ok' => true]);

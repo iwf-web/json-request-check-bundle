@@ -14,6 +14,7 @@ namespace IWFWeb\JsonRequestCheckBundle\Tests\Fixtures;
 
 use IWFWeb\JsonRequestCheckBundle\JsonRequestCheckBundle;
 use IWFWeb\JsonRequestCheckBundle\Tests\Fixtures\Controller\JsonController;
+use IWFWeb\JsonRequestCheckBundle\Tests\Fixtures\LegacyController\LegacyJsonController;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -91,12 +92,17 @@ final class TestKernel extends Kernel
 
     protected function configureRoutes(RoutingConfigurator $routes): void
     {
-        foreach ($this->controllerDirectories() as $directory) {
-            $routes->import(__DIR__.'/'.$directory.'/', 'attribute');
-        }
-
+        // Defined here, because the namespace of the Route attribute depends on the Symfony version
+        $routes->add('limited', '/limited')->controller(JsonController::class.'::limited')->methods(['POST']);
+        $routes->add('default', '/default')->controller(JsonController::class.'::default')->methods(['POST', 'PUT', 'PATCH']);
         $routes->add('limited_array', '/limited-array')->controller([JsonController::class, 'limited'])->methods(['POST']);
         $routes->add('limited_service', '/limited-service')->controller('test.json_controller::limited')->methods(['POST']);
+
+        if ($this->withLegacyController) {
+            $routes->add('legacy_limited', '/legacy-limited')->controller(LegacyJsonController::class.'::limited')->methods(['POST']);
+            $routes->add('legacy_checker', '/legacy-checker')->controller(LegacyJsonController::class.'::checker')->methods(['GET']);
+            $routes->add('legacy_provider', '/legacy-provider')->controller(LegacyJsonController::class.'::provider')->methods(['GET']);
+        }
     }
 
     /**

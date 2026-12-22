@@ -102,6 +102,12 @@ jobs:
       matrix:
         php-version: ["8.2", "8.3", "8.4", "8.5", "8.6"]
         symfony-version: ["6.4", "7.4"]
+        # The oldest minors only on the PHP versions of their time: newer ones report deprecations in Symfony itself.
+        include:
+          - { php-version: "8.2", symfony-version: "6.2" }
+          - { php-version: "8.3", symfony-version: "6.2" }
+          - { php-version: "8.2", symfony-version: "7.0" }
+          - { php-version: "8.3", symfony-version: "7.0" }
     name: Test (PHP ${{ matrix.php-version }}, Symfony ${{ matrix.symfony-version }})
     steps:
       - name: Checkout
@@ -130,6 +136,8 @@ jobs:
         env:
           # Flex limits every symfony/* package to this version, also the ones only pulled in by others.
           SYMFONY_REQUIRE: ${{ matrix.symfony-version }}.*
+          # 6.2 and 7.0 have known security holes; installing them here is fine, malware stays blocked.
+          COMPOSER_POLICY_ADVISORIES_BLOCK: 0
 
       - name: Run tests
         run: composer test
