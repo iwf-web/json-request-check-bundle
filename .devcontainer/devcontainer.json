@@ -55,7 +55,7 @@
         "sanderronde.phpstan-vscode"
       ],
       "settings": {
-        "php-cs-fixer.executablePath": "${workspaceFolder}/tools/php-cs-fixer",
+        "php-cs-fixer.executablePath": "${workspaceFolder}/tools/vendor/bin/php-cs-fixer",
         "php-cs-fixer.config": "${workspaceFolder}/.php-cs-fixer.dist.php",
         "[php]": {
             "editor.tabSize": 4,
