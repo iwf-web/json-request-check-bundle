@@ -139,11 +139,22 @@ Generate PHPStan baseline for existing issues:
 tools/vendor/bin/phpstan analyse --generate-baseline
 ```
 
+### Running the Tests
+
+The tests boot the bundle in a small Symfony test kernel and send real requests through it:
+
+```bash
+vendor/bin/phpunit
+```
+
 ### Development Workflow
 
 Before committing your changes, ensure all checks pass:
 
 ```bash
+# Run the tests
+vendor/bin/phpunit
+
 # Check code style
 tools/vendor/bin/php-cs-fixer fix --dry-run --diff
 

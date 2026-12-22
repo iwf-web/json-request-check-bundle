@@ -4,12 +4,13 @@ Guidance for AI coding agents in this repo.
 
 ## Stack
 
-Symfony bundle (`symfony-bundle` package type). PHP 8.2+, Symfony 6 or 7. No test suite present.
+Symfony bundle (`symfony-bundle` package type). PHP 8.2+, Symfony 6 or 7. Tests: PHPUnit in `tests/`; the functional tests boot the bundle in a small test kernel (`tests/Fixtures`) and send real requests through it.
 
 ## Commands
 
 Dev tools live in `tools/` as a separate Composer install (php-cs-fixer, phpstan + extensions). Use Composer scripts from repo root:
 
+- `composer install` then `composer test` — run the PHPUnit suite (PHPUnit is a root dev dependency, not a tool)
 - `composer tools:install` — install dev tools into `tools/vendor`
 - `composer lint` — php-cs-fixer check + phpstan (read-only)
 - `composer fix` — apply php-cs-fixer fixes
