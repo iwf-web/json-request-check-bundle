@@ -39,13 +39,9 @@ final class MaxContentLengthCheckerTest extends TestCase
     public static function provideLimitIsFoundForControllerCases(): iterable
     {
         yield 'string' => [self::class.'::save'];
-
         yield 'invokable class name' => [self::class];
-
         yield 'class and method' => [[self::class, 'save']];
-
         yield 'object and method' => [[new self('save'), 'save']];
-
         yield 'invokable object' => [new self('__invoke')];
     }
 }

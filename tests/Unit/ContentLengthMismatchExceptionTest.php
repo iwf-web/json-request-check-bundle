@@ -50,9 +50,7 @@ final class ContentLengthMismatchExceptionTest extends TestCase
     public static function provideArgumentsOf11StillWorkCases(): iterable
     {
         yield 'positional' => [static fn (\Throwable $e) => new ContentLengthMismatchException('mismatch', $e, ['X-Test' => '1'], 7)];
-
         yield 'named' => [static fn (\Throwable $e) => new ContentLengthMismatchException(message: 'mismatch', previous: $e, headers: ['X-Test' => '1'], code: 7)];
-
         yield 'mixed' => [static fn (\Throwable $e) => new ContentLengthMismatchException('mismatch', $e, headers: ['X-Test' => '1'], code: 7)];
     }
 
