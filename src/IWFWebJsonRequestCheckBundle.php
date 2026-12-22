@@ -34,23 +34,24 @@ use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 
 /**
- * Symfony Flex derives this name from the namespace; under another name it does not enable the bundle on install.
+ * Named by Symfony's rule for bundles, vendor and package. Symfony Flex derives this name from the namespace; under
+ * another one it does not enable the bundle on install.
  */
-class JsonRequestCheckBundle extends Bundle
+class IWFWebJsonRequestCheckBundle extends Bundle
 {
-    public function __construct()
-    {
-        // The name from before 1.2, for "@IWFJsonRequestCheckBundle/..." and Kernel::getBundle()
-        // TODO: Remove in v2.0
-        $this->name = 'IWFJsonRequestCheckBundle';
-    }
-
     public function build(ContainerBuilder $container): void
     {
         parent::build($container);
 
-        // Before Symfony resolves classes, autoconfiguration and decoration
-        $container->addCompilerPass(new LegacyServiceIdsPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, 1000);
+        foreach ($container->getCompilerPassConfig()->getBeforeOptimizationPasses() as $pass) {
+            if ($pass instanceof LegacyServiceIdsPass) {
+                return; // Already built: Flex can register this class next to the one from before 1.2
+            }
+        }
+
+        // After Symfony has read attributes such as #[AsDecorator], and again after the passes of the app
+        $container->addCompilerPass(new LegacyServiceIdsPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, 50);
+        $container->addCompilerPass(new LegacyServiceIdsPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, -1000);
 
         $this->addCompilerPasses($container, [
             new MaxContentLengthValuePass(),

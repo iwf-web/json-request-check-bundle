@@ -12,7 +12,7 @@
 
 namespace IWFWeb\JsonRequestCheckBundle\Tests\Functional;
 
-use IWFWeb\JsonRequestCheckBundle\JsonRequestCheckBundle;
+use IWFWeb\JsonRequestCheckBundle\IWFWebJsonRequestCheckBundle;
 use IWFWeb\JsonRequestCheckBundle\Tests\Fixtures\TestKernel;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
@@ -46,7 +46,7 @@ abstract class KernelTestCase extends TestCase
         string $method = 'POST',
         string $contentType = 'application/json',
         array $server = [],
-        string $bundleClass = JsonRequestCheckBundle::class,
+        string $bundleClass = IWFWebJsonRequestCheckBundle::class,
         ?int $defaultMaxContentLength = null,
         bool $withLegacyController = false,
     ): Response {
@@ -75,7 +75,7 @@ abstract class KernelTestCase extends TestCase
         string $method = 'POST',
         string $contentType = 'application/json',
         array $server = [],
-        string $bundleClass = JsonRequestCheckBundle::class,
+        string $bundleClass = IWFWebJsonRequestCheckBundle::class,
         ?int $defaultMaxContentLength = null,
         bool $withLegacyController = false,
     ): int {

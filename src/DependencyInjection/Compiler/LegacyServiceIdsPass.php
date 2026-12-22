@@ -28,6 +28,8 @@ final class LegacyServiceIdsPass implements CompilerPassInterface
     public function process(ContainerBuilder $container): void
     {
         foreach ($container->getDefinitions() as $id => $definition) {
+            $id = (string) $id; // PHP turns numeric IDs into integers
+
             /** @var null|array{0: string, 1: null|string, 2: int, 3?: int} $decorated */
             $decorated = $definition->getDecoratedService();
             $currentDecoratedId = $decorated === null ? null : $this->getCurrentId($container, $decorated[0]);
@@ -42,14 +44,15 @@ final class LegacyServiceIdsPass implements CompilerPassInterface
             if ($currentId !== null) {
                 $this->triggerDeprecation('Replacing', $id, $currentId);
                 $container->setDefinition($currentId, $definition);
-                $container->setAlias($id, $currentId);
+                $container->setAlias($id, $currentId)->setPublic($definition->isPublic());
             }
         }
 
         foreach ($container->getAliases() as $id => $alias) {
+            $id = (string) $id;
             $currentId = $this->getCurrentId($container, $id);
 
-            if ($currentId !== null && (string) $alias !== $currentId) {
+            if ($currentId !== null && !\in_array((string) $alias, [$currentId, $this->getAliasTarget($container, $currentId)], true)) {
                 $this->triggerDeprecation('Replacing', $id, $currentId);
                 $container->setAlias($currentId, $alias);
             }
@@ -65,6 +68,11 @@ final class LegacyServiceIdsPass implements CompilerPassInterface
         $currentId = self::PREFIX.substr($id, \strlen(self::LEGACY_PREFIX));
 
         return $container->has($currentId) ? $currentId : null;
+    }
+
+    private function getAliasTarget(ContainerBuilder $container, string $id): ?string
+    {
+        return $container->hasAlias($id) ? (string) $container->getAlias($id) : null;
     }
 
     private function triggerDeprecation(string $action, string $id, string $currentId): void

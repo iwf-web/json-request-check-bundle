@@ -35,7 +35,7 @@ composer require iwf-web/json-request-check-bundle
 // config/bundles.php
 return [
     // ...
-    IWFWeb\JsonRequestCheckBundle\JsonRequestCheckBundle::class => ['all' => true],
+    IWFWeb\JsonRequestCheckBundle\IWFWebJsonRequestCheckBundle::class => ['all' => true],
 ];
 ```
 
@@ -68,7 +68,7 @@ To have a clue about size you can find a file with a JSON of **4kb** in the exam
 
 ### Usage
 
-Every JSON `POST` request is checked against `default_max_content_length`, without any attribute. Add `#[JsonRequestCheck]` only to give a route its own limit.
+Every JSON `POST` request to a controller is checked against `default_max_content_length`, without any attribute. Add `#[JsonRequestCheck]` only to give a route its own limit.
 
 #### Give a Route Its Own Limit
 
@@ -103,17 +103,22 @@ class ApiController extends AbstractController
 
 Only `POST` requests with a JSON body are checked: a JSON content type (`application/json`, also with a charset), or `text/plain` with a body that starts with `{` or `[` (leading whitespace aside), which is what a browser sends for a `fetch()` with a JSON string and no `Content-Type` header. Other methods, such as `PUT` and `PATCH`, are not checked, nor are forms and file uploads.
 
+The check runs right before the controller. A body that is read earlier is not covered, for example by Symfony's `json_login`: limit such routes in the web server.
+
 ### Error Messages
 
 When a request exceeds the allowed size, an HTTP 413 response is automatically returned with the message "JSON payload too large" along with details about the received size and maximum allowed size.
 
 ### Migrating from the `IWF` Namespace
 
-Since 1.2 the bundle lives in the `IWFWeb\JsonRequestCheckBundle` namespace. The old `IWF\JsonRequestCheckBundle` names keep working until 2.0, so updating needs no change in your app, with one exception: a compiler pass that calls `getDefinition()` with an old service ID has to use the new ID or `findDefinition()`.
+Since 1.2 the bundle lives in the `IWFWeb\JsonRequestCheckBundle` namespace. The old `IWF\JsonRequestCheckBundle` names keep working until 2.0, so updating needs no change in your app, with two exceptions:
+
+- A compiler pass that calls `getDefinition()` with an old service ID has to use the new ID or `findDefinition()`.
+- Code that compares class names as text, such as `$e::class === PayloadTooLargeException::class`, no longer matches the old name. Use `instanceof` or `is_a()`.
 
 The old names are deprecated, so before 2.0:
 
-- In `config/bundles.php`, replace `IWF\JsonRequestCheckBundle\IWFJsonRequestCheckBundle` with `IWFWeb\JsonRequestCheckBundle\JsonRequestCheckBundle`.
+- In `config/bundles.php`, replace `IWF\JsonRequestCheckBundle\IWFJsonRequestCheckBundle` with `IWFWeb\JsonRequestCheckBundle\IWFWebJsonRequestCheckBundle`. That also changes the bundle's name: paths such as `@IWFJsonRequestCheckBundle/...` then start with `@IWFWebJsonRequestCheckBundle/`.
 - Everywhere else, replace `IWF\JsonRequestCheckBundle` with `IWFWeb\JsonRequestCheckBundle`.
 
 The old bundle class, the old attributes and the old service IDs trigger a deprecation when they are used, which Symfony's profiler and logs show. The other old class names trigger none, because `catch`, `instanceof` and type declarations never load a class, so search your code for `IWF\JsonRequestCheckBundle`.

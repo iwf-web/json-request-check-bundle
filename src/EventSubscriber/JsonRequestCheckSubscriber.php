@@ -38,6 +38,7 @@ readonly class JsonRequestCheckSubscriber implements EventSubscriberInterface
     public static function getSubscribedEvents(): array
     {
         return [
+            // TODO: Check on kernel.request in v2.0, before the firewall: json_login reads the body there
             KernelEvents::CONTROLLER => 'checkEvent',
         ];
     }

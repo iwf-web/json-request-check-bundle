@@ -42,7 +42,7 @@ final class LegacyNamespaceTest extends KernelTestCase
         });
 
         self::assertContains(
-            'Since iwf-web/json-request-check-bundle 1.2: The "IWF\JsonRequestCheckBundle\IWFJsonRequestCheckBundle" class is deprecated, use "IWFWeb\JsonRequestCheckBundle\JsonRequestCheckBundle" instead.',
+            'Since iwf-web/json-request-check-bundle 1.2: The "IWF\JsonRequestCheckBundle\IWFJsonRequestCheckBundle" class is deprecated, use "IWFWeb\JsonRequestCheckBundle\IWFWebJsonRequestCheckBundle" instead.',
             $deprecations,
         );
     }

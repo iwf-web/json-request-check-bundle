@@ -10,14 +10,28 @@
  * @link      https://github.com/iwf-web/json-request-check-bundle
  */
 
-use IWFWeb\JsonRequestCheckBundle\JsonRequestCheckBundle;
+namespace IWF\JsonRequestCheckBundle;
+
+use IWFWeb\JsonRequestCheckBundle\IWFWebJsonRequestCheckBundle;
 
 trigger_deprecation(
     'iwf-web/json-request-check-bundle',
     '1.2',
     'The "%s" class is deprecated, use "%s" instead.',
-    'IWF\JsonRequestCheckBundle\IWFJsonRequestCheckBundle',
-    JsonRequestCheckBundle::class,
+    IWFJsonRequestCheckBundle::class,
+    IWFWebJsonRequestCheckBundle::class,
 );
 
-class_alias(JsonRequestCheckBundle::class, 'IWF\JsonRequestCheckBundle\IWFJsonRequestCheckBundle');
+/**
+ * A class of its own, because Symfony derives the bundle name from it: "@IWFJsonRequestCheckBundle/..." and
+ * Kernel::getBundle() keep working, and both classes can be registered at the same time.
+ *
+ * @deprecated since 1.2, use {@see IWFWebJsonRequestCheckBundle} instead
+ */
+class IWFJsonRequestCheckBundle extends IWFWebJsonRequestCheckBundle
+{
+    public function getPath(): string
+    {
+        return \dirname(__DIR__).'/src';
+    }
+}

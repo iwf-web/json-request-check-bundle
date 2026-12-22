@@ -14,9 +14,11 @@ namespace IWFWeb\JsonRequestCheckBundle\Tests\Unit;
 
 use IWFWeb\JsonRequestCheckBundle\Check\Checks\MaxContentLengthChecker;
 use IWFWeb\JsonRequestCheckBundle\DependencyInjection\IWFJsonRequestCheckExtension;
-use IWFWeb\JsonRequestCheckBundle\JsonRequestCheckBundle;
+use IWFWeb\JsonRequestCheckBundle\IWFWebJsonRequestCheckBundle;
 use IWFWeb\JsonRequestCheckBundle\Provider\MaxContentLengthValueProvider;
+use IWFWeb\JsonRequestCheckBundle\Tests\Fixtures\LegacyIdDecorator;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Reference;
 
@@ -64,6 +66,51 @@ final class LegacyServiceIdsPassTest extends TestCase
         self::assertSame(77, $this->getLimit($container));
     }
 
+    public function testServiceDecoratedByAttributeUnderItsOldIdIsUsed(): void
+    {
+        $container = $this->compile(static function (ContainerBuilder $container): void {
+            $container->register(LegacyIdDecorator::class)->setAutowired(true);
+        });
+
+        self::assertSame(77, $this->getLimit($container));
+    }
+
+    public function testServiceDecoratedInACompilerPassUnderItsOldIdIsUsed(): void
+    {
+        $container = $this->compile(static function (ContainerBuilder $container): void {
+            $container->addCompilerPass(new class implements CompilerPassInterface {
+                public function process(ContainerBuilder $container): void
+                {
+                    $container->register('app.provider', MaxContentLengthValueProvider::class)
+                        ->setArguments([[], 77])
+                        ->setDecoratedService('IWF\JsonRequestCheckBundle\Provider\MaxContentLengthValueProvider')
+                    ;
+                }
+            });
+        });
+
+        self::assertSame(77, $this->getLimit($container));
+    }
+
+    public function testPublicServiceUnderItsOldIdStaysPublic(): void
+    {
+        $container = $this->compile(static function (ContainerBuilder $container): void {
+            $container->register(self::LEGACY_PROVIDER, MaxContentLengthValueProvider::class)->setArguments([[], 77])->setPublic(true);
+        });
+
+        self::assertInstanceOf(MaxContentLengthValueProvider::class, $container->get(self::LEGACY_PROVIDER));
+    }
+
+    public function testServicesWithNumericIdsAreLeftAlone(): void
+    {
+        $container = $this->compile(static function (ContainerBuilder $container): void {
+            $container->register('404', \ArrayObject::class)->setPublic(true);
+            $container->setAlias('405', '404')->setPublic(true);
+        }, 0);
+
+        self::assertSame($container->get('404'), $container->get('405'));
+    }
+
     public function testNothingIsReportedWhenTheOldIdsAreNotUsed(): void
     {
         self::assertSame(10240, $this->getLimit($this->compile(static function (): void {}, 0)));
@@ -77,7 +124,7 @@ final class LegacyServiceIdsPassTest extends TestCase
         $container = new ContainerBuilder();
         $container->registerExtension(new IWFJsonRequestCheckExtension());
         $container->loadFromExtension('iwf_json_request_check');
-        (new JsonRequestCheckBundle())->build($container);
+        (new IWFWebJsonRequestCheckBundle())->build($container);
         $configureApp($container);
         $container->register('test.reader', \ArrayObject::class)
             ->setArguments([[new Reference(MaxContentLengthValueProvider::class), new Reference(MaxContentLengthChecker::class)]])
