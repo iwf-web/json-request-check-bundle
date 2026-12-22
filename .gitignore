@@ -1,3 +1,5 @@
+.claude/settings.local.json
+CLAUDE.md
 tools/
 !tools/composer.json
 !tools/composer.lock
