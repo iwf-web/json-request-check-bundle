@@ -1,11 +1,21 @@
 <?php
 
+/**
+ * JSON Request Check Bundle
+ *
+ * @package   JsonRequestCheckBundle
+ * @author    IWF Web Solutions <web-solutions@iwf.ch>
+ * @copyright Copyright (c) 2024-2026 IWF Web Solutions <web-solutions@iwf.ch>
+ * @license   https://github.com/iwf-web/json-request-check-bundle/blob/main/LICENSE.txt MIT License
+ * @link      https://github.com/iwf-web/json-request-check-bundle
+ */
+
 namespace App\Controller\Api;
 
-use IWF\JsonRequestCheckBundle\Attribute\JsonRequestCheck;
+use IWFWeb\JsonRequestCheckBundle\Attribute\JsonRequestCheck;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 
 /**
@@ -28,13 +38,13 @@ class ApiController extends AbstractController
     #[JsonRequestCheck(maxJsonContentSize: 5120)] // Limited to 5KB
     public function __invoke(Request $request): JsonResponse
     {
-        // The request has already been validated for size by the JsonRequestCheck attribute
+        // A request sent as JSON has been checked for its size here, one with another content type has not
         $jsonData = json_decode($request->getContent(), true);
 
         return $this->json([
             'status' => 'success',
             'contentSize' => $request->server->get('HTTP_CONTENT_LENGTH'),
-            ...$jsonData
+            ...$jsonData,
         ]);
     }
 }

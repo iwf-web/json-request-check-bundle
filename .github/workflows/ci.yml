@@ -1,0 +1,143 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its outdated run; every push to a branch runs on its own.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# A pull request can only be merged when these jobs pass. They are listed by name in rulesets/repos.json of
+# iwf-web/.github: change that list together with the jobs or the versions here.
+jobs:
+  # Runs only on the oldest supported PHP: there PHPStan also reports functions that need a newer one.
+  style:
+    runs-on: ubuntu-latest
+    name: Code style & static analysis
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Add the shared scripts
+        uses: iwf-web/.github/actions/scripts@main
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          coverage: none
+
+      - name: Get Composer Cache Directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+      - name: Cache Composer dependencies
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.json') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress
+
+      - name: Install dev tools (tools/)
+        run: composer install --working-dir=tools --prefer-dist --no-progress
+
+      # Every check runs even if one before it fails; the last step decides the result.
+      - name: Validate composer.json
+        id: validate
+        continue-on-error: true
+        run: summarize-step.sh "composer validate" composer validate --strict --no-check-publish
+
+      - name: Validate tools/composer.json
+        id: validate-tools
+        continue-on-error: true
+        run: summarize-step.sh "composer validate (tools)" composer validate --strict --no-check-publish --working-dir=tools
+
+      - name: Run PHP-CS-Fixer
+        id: cs-fixer
+        continue-on-error: true
+        run: summarize-step.sh "PHP-CS-Fixer" composer php-cs-fixer:check
+
+      - name: Run PHPStan
+        id: phpstan
+        continue-on-error: true
+        run: summarize-step.sh "PHPStan" composer phpstan -- --no-progress
+
+      - name: Fail if any check failed
+        if: contains(steps.*.outcome, 'failure')
+        run: exit 1
+
+  lint:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ["8.2", "8.3", "8.4", "8.5", "8.6"]
+    name: Lint (PHP ${{ matrix.php-version }})
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          coverage: none
+
+      - name: PHP Linter
+        run: find . -name "*.php" | xargs -P$(nproc) -n1 php -l
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ["8.2", "8.3", "8.4", "8.5", "8.6"]
+        symfony-version: ["6.4", "7.4"]
+        # The oldest minors only on the PHP versions of their time: newer ones report deprecations in Symfony itself.
+        include:
+          - { php-version: "8.2", symfony-version: "6.2" }
+          - { php-version: "8.3", symfony-version: "6.2" }
+          - { php-version: "8.2", symfony-version: "7.0" }
+          - { php-version: "8.3", symfony-version: "7.0" }
+    name: Test (PHP ${{ matrix.php-version }}, Symfony ${{ matrix.symfony-version }})
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          coverage: none
+          tools: flex
+
+      - name: Get Composer Cache Directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+      - name: Cache Composer dependencies
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-symfony-${{ matrix.symfony-version }}-${{ hashFiles('**/composer.json') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-
+
+      - name: Install dependencies
+        run: composer update --prefer-dist --no-progress
+        env:
+          # Flex limits every symfony/* package to this version, also the ones only pulled in by others.
+          SYMFONY_REQUIRE: ${{ matrix.symfony-version }}.*
+          # 6.2 and 7.0 have known security holes; installing them here is fine, malware stays blocked.
+          COMPOSER_POLICY_ADVISORIES_BLOCK: 0
+
+      - name: Run tests
+        run: composer test

@@ -1,0 +1,11 @@
+# https://phpstan.org/config-reference
+parameters:
+	level: max
+	paths:
+		- src
+		- legacy
+		- tests
+	excludePaths:
+		# Never executed; its stubs extend final classes, which PHPStan refuses without a way to ignore it.
+		- legacy/deprecated-names.php
+	errorFormat: table

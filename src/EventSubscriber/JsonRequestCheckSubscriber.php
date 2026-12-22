@@ -11,9 +11,19 @@
 
 declare(strict_types=1);
 
-namespace IWF\JsonRequestCheckBundle\EventSubscriber;
+/**
+ * JSON Request Check Bundle
+ *
+ * @package   JsonRequestCheckBundle
+ * @author    IWF Web Solutions <web-solutions@iwf.ch>
+ * @copyright Copyright (c) 2024-2026 IWF Web Solutions <web-solutions@iwf.ch>
+ * @license   https://github.com/iwf-web/json-request-check-bundle/blob/main/LICENSE.txt MIT License
+ * @link      https://github.com/iwf-web/json-request-check-bundle
+ */
 
-use IWF\JsonRequestCheckBundle\Check\JsonRequestCheckersChain;
+namespace IWFWeb\JsonRequestCheckBundle\EventSubscriber;
+
+use IWFWeb\JsonRequestCheckBundle\Check\JsonRequestCheckersChain;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpKernel\Event\KernelEvent;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
@@ -28,6 +38,7 @@ readonly class JsonRequestCheckSubscriber implements EventSubscriberInterface
     public static function getSubscribedEvents(): array
     {
         return [
+            // TODO: Check on kernel.request in v2.0, before the firewall: json_login reads the body there
             KernelEvents::CONTROLLER => 'checkEvent',
         ];
     }
@@ -41,12 +52,6 @@ readonly class JsonRequestCheckSubscriber implements EventSubscriberInterface
             return;
         }
 
-        try {
-            $this->checkersChain->checkEvent($event);
-        } catch (HttpExceptionInterface $e) {
-            if (true) {
-                throw $e;
-            }
-        }
+        $this->checkersChain->checkEvent($event);
     }
 }
