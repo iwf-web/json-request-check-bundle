@@ -1,6 +1,7 @@
 tools/
 !tools/composer.json
 !tools/composer.lock
+phpstan.neon
 vendor
 composer.lock
 .phpunit.result.cache
