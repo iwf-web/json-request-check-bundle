@@ -1,0 +1,13 @@
+name: Labeler
+
+# pull_request_target, so that pull requests from forks get labels too.
+on: [pull_request_target]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  label:
+    uses: iwf-web/.github/.github/workflows/label.yml@main
