@@ -116,7 +116,10 @@ Since 1.2 the bundle lives in the `IWFWeb\JsonRequestCheckBundle` namespace. The
 
 The old bundle class, the old attributes and the old service IDs trigger a deprecation when they are used, which Symfony's profiler and logs show. The other old class names trigger none, because `catch`, `instanceof` and type declarations never load a class, so search your code for `IWF\JsonRequestCheckBundle`.
 
-Two things need a change right away: a service that decorates one of the bundle's services has to name the new service ID, and the classes in the old `DependencyInjection` namespace have no old name any more.
+Two things need a change right away:
+
+- If your app decorates or replaces one of the bundle's services, or changes it in a compiler pass, use the new service ID. Under the old one, your change no longer has any effect or the container does not build.
+- The classes in the old `DependencyInjection` namespace have no old name any more.
 
 IDEs that index `vendor/`, such as PhpStorm, mark the old names as deprecated.
 

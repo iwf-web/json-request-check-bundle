@@ -27,10 +27,15 @@ $legacyNames = [
 // authoritative class map. catch, instanceof and type declarations compare these names without loading a class, so
 // they have to exist up front, with no moment to trigger a deprecation; deprecated-names.php marks them for IDEs.
 foreach ($legacyNames as $name) {
-    class_alias('IWFWeb\JsonRequestCheckBundle\\'.$name, 'IWF\JsonRequestCheckBundle\\'.$name);
+    $legacyName = 'IWF\JsonRequestCheckBundle\\'.$name;
+
+    // With opcache preloading the aliases outlive the request, while this file runs in every one.
+    if (!class_exists($legacyName, false) && !interface_exists($legacyName, false)) {
+        class_alias('IWFWeb\JsonRequestCheckBundle\\'.$name, $legacyName);
+    }
 }
 
-unset($legacyNames, $name);
+unset($legacyNames, $legacyName, $name);
 
 // The bundle class and the attributes are always loaded where they are used, so they come with a deprecation.
 spl_autoload_register(static function (string $class): void {

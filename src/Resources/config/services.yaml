@@ -20,6 +20,12 @@ services:
       package: iwf-web/json-request-check-bundle
       version: '1.2'
       message: 'The "%alias_id%" service is deprecated, use "IWFWeb\JsonRequestCheckBundle\Check\Checks\MaxContentLengthChecker" instead.'
+  IWF\JsonRequestCheckBundle\Check\JsonRequestCheckerInterface:
+    alias: IWFWeb\JsonRequestCheckBundle\Check\JsonRequestCheckerInterface
+    deprecated:
+      package: iwf-web/json-request-check-bundle
+      version: '1.2'
+      message: 'The "%alias_id%" service is deprecated, use "IWFWeb\JsonRequestCheckBundle\Check\JsonRequestCheckerInterface" instead.'
   IWF\JsonRequestCheckBundle\Check\JsonRequestCheckersChain:
     alias: IWFWeb\JsonRequestCheckBundle\Check\JsonRequestCheckersChain
     deprecated:

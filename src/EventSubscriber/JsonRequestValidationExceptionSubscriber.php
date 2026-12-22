@@ -86,7 +86,7 @@ final class JsonRequestValidationExceptionSubscriber implements EventSubscriberI
             $responseData['allowed_length'] = $exception->getAllowedLength();
         }
 
-        $response = new JsonResponse($responseData, PayloadTooLargeException::HTTP_STATUS_CODE);
+        $response = new JsonResponse($responseData, PayloadTooLargeException::HTTP_STATUS_CODE, $exception->getHeaders());
         $event->setResponse($response);
     }
 
@@ -100,7 +100,7 @@ final class JsonRequestValidationExceptionSubscriber implements EventSubscriberI
             $responseData['context'] = $exception->getErrorContext();
         }
 
-        $response = new JsonResponse($responseData, $exception->getStatusCode());
+        $response = new JsonResponse($responseData, $exception->getStatusCode(), $exception->getHeaders());
         $event->setResponse($response);
     }
 }

@@ -17,6 +17,7 @@ use IWFWeb\JsonRequestCheckBundle\Check\Checks\MaxContentLengthChecker;
 use IWFWeb\JsonRequestCheckBundle\Exception\ContentLengthMismatchException;
 use IWFWeb\JsonRequestCheckBundle\Exception\PayloadTooLargeException;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+use PHPUnit\Framework\Attributes\TestWith;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -72,15 +73,41 @@ final class LegacyNamespaceTest extends KernelTestCase
         });
     }
 
-    public function testServiceIsStillInjectedByItsOldName(): void
+    /**
+     * @param array<string, mixed> $expected
+     */
+    #[TestWith(['/legacy-provider', ['limit' => 100]], 'class')]
+    #[TestWith(['/legacy-checker', ['checker' => MaxContentLengthChecker::class]], 'interface')]
+    public function testServiceIsStillInjectedByItsOldName(string $path, array $expected): void
     {
         $response = null;
-        self::deprecationsDuring(static function () use (&$response): void {
-            $response = self::send('/legacy-provider', '', method: 'GET', withLegacyController: true);
+        self::deprecationsDuring(static function () use ($path, &$response): void {
+            $response = self::send($path, '', method: 'GET', withLegacyController: true);
         });
 
         self::assertInstanceOf(Response::class, $response);
-        self::assertSame('{"limit":100}', $response->getContent());
+        self::assertSame($expected, json_decode((string) $response->getContent(), true));
+    }
+
+    /**
+     * With opcache preloading the old names already exist when Composer loads the file.
+     */
+    public function testOldNamesCanBeLoadedAgainWithoutWarning(): void
+    {
+        $warnings = [];
+        set_error_handler(static function (int $level, string $message) use (&$warnings): bool {
+            $warnings[] = $message;
+
+            return true;
+        });
+
+        try {
+            require \dirname(__DIR__, 2).'/legacy/autoload.php';
+        } finally {
+            restore_error_handler();
+        }
+
+        self::assertSame([], $warnings);
     }
 
     /**
