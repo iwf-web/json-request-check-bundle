@@ -8,4 +8,10 @@ parameters:
 	excludePaths:
 		# Never executed; its stubs extend final classes, which PHPStan refuses without a way to ignore it.
 		- legacy/deprecated-names.php
+	ignoreErrors:
+		-
+			# In some Symfony versions, such as 7.4, the declared type is too narrow for a closure that only takes methods.
+			identifier: argument.type
+			path: src/DependencyInjection/IWFJsonRequestCheckExtension.php
+			reportUnmatched: false
 	errorFormat: table

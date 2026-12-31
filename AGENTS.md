@@ -4,7 +4,7 @@ Guidance for AI coding agents in this repo.
 
 ## Stack
 
-Symfony bundle (`symfony-bundle` package type). PHP 8.2+, Symfony 6.2 to 7.4; CI runs the tests on 6.2, 6.4, 7.0 and 7.4, the first and the last minor of each major. Tests: PHPUnit in `tests/`; the functional tests boot the bundle in a small test kernel (`tests/Fixtures`) and send real requests through it.
+Symfony bundle (`symfony-bundle` package type). PHP 8.2+, Symfony 6.2 to 8; CI runs the tests on 6.2, 6.4, 7.0, 7.4, 8.0 and 8.2, the first and the newest minor of each major. Tests: PHPUnit in `tests/`; the functional tests boot the bundle in a small test kernel (`tests/Fixtures`) and send real requests through it.
 
 ## Commands
 

@@ -58,7 +58,7 @@ class IWFJsonRequestCheckExtension extends Extension
             $container->registerAttributeForAutoconfiguration(
                 $attributeClass,
                 // With \Reflector, which PHPStan expects, Symfony fails on an attribute that is on the class by mistake.
-                static function (ChildDefinition $definition, JsonRequestCheck|LegacyJsonRequestCheck $attribute, \ReflectionMethod $method): void { // @phpstan-ignore argument.type
+                static function (ChildDefinition $definition, JsonRequestCheck|LegacyJsonRequestCheck $attribute, \ReflectionMethod $method): void {
                     $definition->addTag(MaxContentLengthValuePass::CONTROLLER_TAG);
                 },
             );
